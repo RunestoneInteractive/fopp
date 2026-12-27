@@ -81,6 +81,11 @@ PATCHES = {
         ("some predetermined limit.\n    1. ", "some predetermined limit.\n\n    1. "),
         (r"  math:`dist = \sqrt{x^ + y^2", r"  :math:`dist = \sqrt{x^2 + y^2"),
     ],
+    # the old video is gone; this episode is on the official channel of the show
+    "Projects/monte_carlo_simulations.rst": [
+        (".. youtube:: 5-pEPE4LCFE", ".. youtube:: A7hzHyTndTE"),
+        ('"Big Deal of the Day" at around 18:30', '"Big Deal of the Day" at around 17:30'),
+    ],
     "Projects/diy_google.rst": [
         ("from the page text\n   a. ", "from the page text\n\n   a. "),
         ("regex search / replace\n3. ", "regex search / replace\n\n3. "),
