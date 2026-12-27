@@ -59,68 +59,56 @@
     <ol>
       <li>
         <p>
-          <dl>
+          Save it for later.
+        </p>
+
+        <p>
+          The returned value may be:
+        </p>
+
+        <p>
+          <ul>
             <li>
-              <title>Save it for later.</title>
-
               <p>
-                The returned value may be:
-              </p>
-
-              <p>
-                <ul>
-                  <li>
-                    <p>
-                      Assigned to a variable. For example, <c>w = square(3)</c>
-                    </p>
-                  </li>
-                  <li>
-                    <p>
-                      Put in a list. For example, <c>L.append(square(3))</c>
-                    </p>
-                  </li>
-                  <li>
-                    <p>
-                      Put in a dictionary. For example, <c>d[3] = square(3)</c>
-                    </p>
-                  </li>
-                </ul>
+                Assigned to a variable. For example, <c>w = square(3)</c>
               </p>
             </li>
-          </dl>
+            <li>
+              <p>
+                Put in a list. For example, <c>L.append(square(3))</c>
+              </p>
+            </li>
+            <li>
+              <p>
+                Put in a dictionary. For example, <c>d[3] = square(3)</c>
+              </p>
+            </li>
+          </ul>
         </p>
       </li>
       <li>
         <p>
-          <dl>
-            <li>
-              <title>Use it in a more complex expression.</title>
+          Use it in a more complex expression.
+        </p>
 
-              <p>
-                In that case, think of the return value as replacing the entire
-                text of the function invocation. For example, if there is a line
-                of code <c>w = square(square(3) + 7) - 5</c>, think of the
-                return value 9 replacing the text square(3) in that invocation,
-                so it becomes <c>square(9 + 7) -5</c>.
-              </p>
-            </li>
-          </dl>
+        <p>
+          In that case, think of the return value as replacing the entire text
+          of the function invocation. For example, if there is a line of code
+          <c>w = square(square(3) + 7) - 5</c>, think of the return value 9
+          replacing the text square(3) in that invocation, so it becomes
+          <c>square(9 + 7) -5</c>.
         </p>
       </li>
       <li>
         <p>
-          <dl>
-            <li>
-              <title>Print it for human consumption.</title>
+          Print it for human consumption.
+        </p>
 
-              <p>
-                For example, <c>print(square(3))</c> outputs 9 to the output
-                area. Note that, unless the return value is first saved as in
-                possibility 1, it will be available only to the humans watching
-                the output area, not to the program as it continues executing.
-              </p>
-            </li>
-          </dl>
+        <p>
+          For example, <c>print(square(3))</c> outputs 9 to the output area.
+          Note that, unless the return value is first saved as in possibility 1,
+          it will be available only to the humans watching the output area, not
+          to the program as it continues executing.
         </p>
       </li>
     </ol>

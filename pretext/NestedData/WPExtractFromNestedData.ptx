@@ -824,50 +824,42 @@ print(json.dumps(res, indent=2))
               </li>
               <li>
                 <p>
-                  <dl>
-                    <li>
-                      <title>If it's a dictionary:</title>
+                  If it's a dictionary:
+                </p>
 
+                <p>
+                  <ul>
+                    <li>
                       <p>
-                        <ul>
-                          <li>
-                            <p>
-                              print the keys
-                            </p>
-                          </li>
-                        </ul>
+                        print the keys
                       </p>
                     </li>
-                  </dl>
+                  </ul>
                 </p>
               </li>
               <li>
                 <p>
-                  <dl>
-                    <li>
-                      <title>If it's a list:</title>
+                  If it's a list:
+                </p>
 
+                <p>
+                  <ul>
+                    <li>
                       <p>
-                        <ul>
-                          <li>
-                            <p>
-                              print its length
-                            </p>
-                          </li>
-                          <li>
-                            <p>
-                              print the type of the first item
-                            </p>
-                          </li>
-                          <li>
-                            <p>
-                              print the first item if it's of manageable size
-                            </p>
-                          </li>
-                        </ul>
+                        print its length
                       </p>
                     </li>
-                  </dl>
+                    <li>
+                      <p>
+                        print the type of the first item
+                      </p>
+                    </li>
+                    <li>
+                      <p>
+                        print the first item if it's of manageable size
+                      </p>
+                    </li>
+                  </ul>
                 </p>
               </li>
             </ul>

@@ -226,14 +226,28 @@ Id,SepalLengthCm,SepalWidthCm,PetalLengthCm,PetalWidthCm
         <li>
           <p>
             Repeat the following until your clusters stop changing, or you have
-            reached some predetermined limit. 1. For each point in your data
-            find the centroid that it is closest to. Add that point to the
-            cluster <m>N_i</m> You can use a list of Id values to keep track of
-            which plants belong to which cluster. 2. Now using the points you
-            have put in each cluster compute new coordinates for the centroid by
-            taking the average of each feature. For example the average of
-            PetalWidth and SepalWidth. would give us a new point in 2-d space
-            for each plant.
+            reached some predetermined limit.
+          </p>
+
+          <p>
+            <ol>
+              <li>
+                <p>
+                  For each point in your data find the centroid that it is
+                  closest to. Add that point to the cluster <m>N_i</m> You can
+                  use a list of Id values to keep track of which plants belong
+                  to which cluster.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Now using the points you have put in each cluster compute new
+                  coordinates for the centroid by taking the average of each
+                  feature. For example the average of PetalWidth and SepalWidth.
+                  would give us a new point in 2-d space for each plant.
+                </p>
+              </li>
+            </ol>
           </p>
         </li>
       </ol>

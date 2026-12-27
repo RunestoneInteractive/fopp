@@ -269,11 +269,25 @@
         </li>
         <li>
           <p>
-            Remove all tags from the page text a. This could be done by reading
-            a character at a time and recognizing the beginning of a tag by the
-            &lt; and the end by the &gt; throwing away all of the &lt;, &gt; and
-            text in between. b. This could also be done as a regex search /
-            replace
+            Remove all tags from the page text
+          </p>
+
+          <p>
+            <ol>
+              <li>
+                <p>
+                  This could be done by reading a character at a time and
+                  recognizing the beginning of a tag by the &lt; and the end by
+                  the &gt; throwing away all of the &lt;, &gt; and text in
+                  between.
+                </p>
+              </li>
+              <li>
+                <p>
+                  This could also be done as a regex search / replace
+                </p>
+              </li>
+            </ol>
           </p>
         </li>
         <li>

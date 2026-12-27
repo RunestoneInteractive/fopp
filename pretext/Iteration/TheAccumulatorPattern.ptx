@@ -11,34 +11,29 @@
   </p>
 
   <p>
-    <dl>
-      <li>
-        <title>The anatomy of the accumulation pattern includes:</title>
+    The anatomy of the accumulation pattern includes:
+  </p>
 
+  <p>
+    <ul>
+      <li>
         <p>
-          <ul>
-            <li>
-              <p>
-                <term>initializing</term> an "accumulator" variable to an
-                initial value (such as 0 if accumulating a sum)
-              </p>
-            </li>
-            <li>
-              <p>
-                <term>iterating</term> (e.g., traversing the items in a
-                sequence)
-              </p>
-            </li>
-            <li>
-              <p>
-                <term>updating</term> the accumulator variable on each iteration
-                (i.e., when processing each item in the sequence)
-              </p>
-            </li>
-          </ul>
+          <term>initializing</term> an "accumulator" variable to an initial
+          value (such as 0 if accumulating a sum)
         </p>
       </li>
-    </dl>
+      <li>
+        <p>
+          <term>iterating</term> (e.g., traversing the items in a sequence)
+        </p>
+      </li>
+      <li>
+        <p>
+          <term>updating</term> the accumulator variable on each iteration
+          (i.e., when processing each item in the sequence)
+        </p>
+      </li>
+    </ul>
   </p>
 
   <p>

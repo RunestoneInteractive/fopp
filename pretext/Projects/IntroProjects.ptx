@@ -3,17 +3,262 @@
 <section xml:id="IntroProjects" label="IntroProjects">
   <title>Introduction to Projects</title>
 
-  <p>
-    This "chapter" is mainly here as a placeholder to contain the projects
-    listed in the table on the table of contents for this book. The projects are
-    ordered the same as they are in the table, which is largely the order you
-    would go through them if you were following the table of contents in order.
-  </p>
+  <introduction>
+    <p>
+      This "chapter" is mainly here as a placeholder to contain the projects
+      listed in the table on the table of contents for this book. The projects
+      are ordered the same as they are in the table, which is largely the order
+      you would go through them if you were following the table of contents in
+      order.
+    </p>
 
-  <p>
-    Many of the projects can be done with or without functions, and that is
-    indicated in the Skills Required section. Even though functions are in the
-    twelvth chapter some instructors prefer to teach them earlier. Sections
-    12.1-12.5 can be done any time after sequences if you like.
-  </p>
+    <p>
+      Many of the projects can be done with or without functions, and that is
+      indicated in the Skills Required section. Even though functions are in the
+      twelvth chapter some instructors prefer to teach them earlier. Sections
+      12.1-12.5 can be done any time after sequences if you like.
+    </p>
+  </introduction>
+
+  <subsection xml:id="IntroProjects-project-list">
+    <title>Project List</title>
+
+    <p>
+      This book includes many projects. These projects are not meant to
+      <em>test</em> your knowledge they are here to give you an opportunity to
+      <em>challenge yourself</em> and your teammates to learn new programming
+      and problem solving skills. Each project builds on the skills learned in
+      the previous projects. If you are brand new to programming you will want
+      to start at the beginning, if you have some prior experience, you can dive
+      in with any project that looks interesting to you.
+    </p>
+
+    <tabular row-headers="yes">
+      <row header="yes">
+        <cell />
+        <cell>Project</cell>
+        <cell>Skills Required</cell>
+        <cell>Learning Goal</cell>
+      </row>
+      <row>
+        <cell>1</cell>
+        <cell>
+          <xref ref="scaffolded_code" text="custom">A Preview of the End
+          Goal</xref>
+        </cell>
+        <cell>An Open Mind</cell>
+        <cell>What is programming?</cell>
+      </row>
+      <row>
+        <cell>2</cell>
+        <cell>
+          <xref ref="turtle_driving" text="custom">Driving the Turtle</xref>
+        </cell>
+        <cell>Turtle Graphics Basics</cell>
+        <cell>Your First Program</cell>
+      </row>
+      <row>
+        <cell>3</cell>
+        <cell>
+          <xref ref="input_compute_output" text="custom">How Many
+          Handshakes?</xref>
+        </cell>
+        <cell>
+          <xref ref="SimplePythonData" text="custom">Statements and
+          Expressions</xref>
+        </cell>
+        <cell>Breaking down a problem</cell>
+      </row>
+      <row>
+        <cell>4</cell>
+        <cell>
+          <xref ref="drawing_a_circle" text="custom">Drawing a Circle with a
+          Turtle</xref>
+        </cell>
+        <cell>
+          <xref ref="PythonTurtle" text="custom">🐢 Turtle Graphics</xref> |
+          <xref ref="RepetitionwithaForLoop" text="custom">Repetition</xref>
+        </cell>
+        <cell />
+      </row>
+      <row>
+        <cell>5</cell>
+        <cell>
+          <xref ref="xkcd_pass" text="custom">Generating a Password XKCD
+          Style</xref>
+        </cell>
+        <cell>
+          <xref ref="Sequences" text="custom">Sequences</xref> |
+          <xref ref="RepetitionwithaForLoop" text="custom">Repetition</xref>
+        </cell>
+        <cell>Working with Strings</cell>
+      </row>
+      <row>
+        <cell>6</cell>
+        <cell>
+          <xref ref="kiva_statistics" text="custom">Computing statistics with
+          Kiva</xref>
+        </cell>
+        <cell>
+          <xref ref="Iteration" text="custom">Iteration</xref> |
+          <xref ref="Functions" text="custom">[Optional] Functions
+          12.1-12.5</xref>
+        </cell>
+        <cell>Computing statistics on tabular data</cell>
+      </row>
+      <row>
+        <cell>7</cell>
+        <cell>
+          <xref ref="kiva_graphs" text="custom">Graphing Kiva Data with a
+          Turtle</xref>
+        </cell>
+        <cell>
+          <xref ref="Conditionals" text="custom">Conditionals</xref> |
+          <xref ref="Functions" text="custom">[Optional] Functions
+          12.1-12.5</xref>
+        </cell>
+        <cell>Practice with Turtle Graphics, Graphing Basics</cell>
+      </row>
+      <row>
+        <cell>8</cell>
+        <cell>
+          <xref ref="graphing_with_altair" text="custom">Graphing Kiva Data with
+          Altair</xref>
+        </cell>
+        <cell>
+          <xref ref="Conditionals" text="custom">Conditionals</xref> |
+          <xref ref="Functions" text="custom">[Optional] Functions
+          12.1-12.5</xref>
+        </cell>
+        <cell>Transforming Data, Declarative Graphing</cell>
+      </row>
+      <row>
+        <cell>9</cell>
+        <cell>
+          <xref ref="encryption" text="custom">Substitution Cipher</xref>
+        </cell>
+        <cell>
+          <xref ref="TransformingSequences" text="custom">Transforming
+          Sequences</xref> | <xref ref="Functions" text="custom">[Optional]
+          Functions 12.1-12.5</xref>
+        </cell>
+        <cell>String manipulation</cell>
+      </row>
+      <row>
+        <cell>10</cell>
+        <cell>
+          <xref ref="image_processing" text="custom">Image Processing</xref>
+        </cell>
+        <cell>
+          <xref ref="NestedIterationImageProcessing" text="custom">Nested
+          Iteration</xref> | <xref ref="Functions" text="custom">[Optional]
+          12.1-12.5</xref>
+        </cell>
+        <cell>Nested Iteration, Function Practice</cell>
+      </row>
+      <row>
+        <cell>11</cell>
+        <cell>
+          <xref ref="common_words" text="custom">Exploring Common Words and
+          SETI</xref>
+        </cell>
+        <cell><xref ref="Files" text="custom">Files</xref></cell>
+        <cell>Reading data from files</cell>
+      </row>
+      <row>
+        <cell>12</cell>
+        <cell>
+          <xref ref="monte_carlo_simulations" text="custom">Monte Carlo
+          Simulation</xref>
+        </cell>
+        <cell><xref ref="Files" text="custom">Files</xref></cell>
+        <cell>Working with CSV files</cell>
+      </row>
+      <row>
+        <cell>13</cell>
+        <cell>
+          <xref ref="roman_numerals" text="custom">Converting Roman
+          Numerals</xref>
+        </cell>
+        <cell><xref ref="Dictionaries" text="custom">Dictionaries</xref></cell>
+        <cell>Practice with dictionary operations</cell>
+      </row>
+      <row>
+        <cell>14</cell>
+        <cell>
+          <xref ref="split_apply_combine" text="custom">Stack Overflow Developer
+          Survey</xref>
+        </cell>
+        <cell><xref ref="Dictionaries" text="custom">Dictionaries</xref></cell>
+        <cell>Learn the split-apply-combine pattern</cell>
+      </row>
+      <row>
+        <cell>15</cell>
+        <cell>
+          <xref ref="image_processing_revisited" text="custom">Image Processing
+          Revisited</xref>
+        </cell>
+        <cell><xref ref="Functions" text="custom">Functions</xref></cell>
+        <cell>Using Functions</cell>
+      </row>
+      <row>
+        <cell>16</cell>
+        <cell>
+          <xref ref="l_systems" text="custom">Turtles and Strings and
+          L-Systems</xref>
+        </cell>
+        <cell><xref ref="Functions" text="custom">Functions</xref></cell>
+        <cell>Using Functions</cell>
+      </row>
+      <row>
+        <cell>17</cell>
+        <cell>
+          <xref ref="regression_analysis" text="custom">Predicting Pizza Prices
+          - Linear Regression</xref>
+        </cell>
+        <cell><xref ref="Functions" text="custom">Functions</xref></cell>
+        <cell>Functions and Statistics</cell>
+      </row>
+      <row>
+        <cell>18</cell>
+        <cell>
+          <xref ref="diy_google" text="custom">Build your own Google</xref>
+        </cell>
+        <cell><xref ref="Functions" text="custom">Functions</xref></cell>
+        <cell>Functions, Dictionary, HTML, Web API's</cell>
+      </row>
+      <row>
+        <cell>19</cell>
+        <cell>
+          <xref ref="better_pizza_predictions" text="custom">Better Pizza
+          Predictions</xref>
+        </cell>
+        <cell>
+          <xref ref="MoreAboutIteration" text="custom">More Iteration</xref>
+        </cell>
+        <cell>Multiple Regression</cell>
+      </row>
+      <row>
+        <cell>20</cell>
+        <cell>
+          <xref ref="clustering" text="custom">K-means clustering</xref>
+        </cell>
+        <cell>
+          <xref ref="AdvancedFunctions" text="custom">Advanced Functions</xref>
+        </cell>
+        <cell>Clustering, Data Science</cell>
+      </row>
+      <row>
+        <cell>21</cell>
+        <cell>
+          <xref ref="sentiment_analysis" text="custom">Sentiment Analysis of
+          Climate Change Tweets</xref>
+        </cell>
+        <cell>
+          <xref ref="AdvancedFunctions" text="custom">Advanced Functions</xref>
+        </cell>
+        <cell>Text Processing, Bayes, Functions</cell>
+      </row>
+    </tabular>
+  </subsection>
 </section>

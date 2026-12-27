@@ -95,54 +95,47 @@
         <ul>
           <li>
             <p>
-              <dl>
-                <li>
-                  <title>Try to execute a block of code, the "try" clause.</title>
+              Try to execute a block of code, the "try" clause.
+            </p>
 
+            <p>
+              <ul>
+                <li>
                   <p>
-                    <ul>
-                      <li>
-                        <p>
-                          If the whole block of code executes without any
-                          run-time errors, just carry on with the rest of the
-                          program after the try/except statement.
-                        </p>
-                      </li>
-                    </ul>
+                    If the whole block of code executes without any run-time
+                    errors, just carry on with the rest of the program after the
+                    try/except statement.
                   </p>
                 </li>
-              </dl>
+              </ul>
             </p>
           </li>
           <li>
             <p>
-              <dl>
-                <li>
-                  <title>If a run-time error does occur during execution of the block of code:</title>
+              If a run-time error does occur during execution of the block of
+              code:
+            </p>
 
+            <p>
+              <ul>
+                <li>
                   <p>
-                    <ul>
-                      <li>
-                        <p>
-                          skip the rest of that block of code (but don't exit
-                          the whole program)
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          execute a block of code in the "except" clause
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          then carry on with the rest of the program after the
-                          try/except statement
-                        </p>
-                      </li>
-                    </ul>
+                    skip the rest of that block of code (but don't exit the
+                    whole program)
                   </p>
                 </li>
-              </dl>
+                <li>
+                  <p>
+                    execute a block of code in the "except" clause
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    then carry on with the rest of the program after the
+                    try/except statement
+                  </p>
+                </li>
+              </ul>
             </p>
           </li>
         </ul>

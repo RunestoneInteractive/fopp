@@ -77,10 +77,14 @@ PATCHES = {
     ],
     "Projects/sentiment_analysis.rst": [(r"\prod{P(x_i | C)" + "\n", r"\prod{P(x_i | C)}" + "\n")],
     "Projects/clustering.rst": [
+        # sublists need blank lines around them
+        ("some predetermined limit.\n    1. ", "some predetermined limit.\n\n    1. "),
         (r"  math:`dist = \sqrt{x^ + y^2", r"  :math:`dist = \sqrt{x^2 + y^2"),
     ],
-    # the old address of the page; this one works wherever the book is served
     "Projects/diy_google.rst": [
+        ("from the page text\n   a. ", "from the page text\n\n   a. "),
+        ("regex search / replace\n3. ", "regex search / replace\n\n3. "),
+        # the old address of the page; this one works wherever the book is served
         ('href="/runestone/static/fopp/_static/home.html"', 'href="external/static/home.html"'),
         ('get("/runestone/static/fopp/_static/home.html"', 'get("external/static/home.html"'),
     ],
@@ -631,6 +635,14 @@ class Page:
         return self.items(node, "ol")
 
     def on_definition_list(self, node):
+        bodies = [next(k for k in item.children if isinstance(k, nodes.definition)) for item in node.children]
+        lists = (nodes.bullet_list, nodes.enumerated_list)
+        if len(bodies) == 1 or all(isinstance(b.children[0], lists) for b in bodies):
+            # not definitions: a line of text with something indented below it
+            out = []
+            for item, body in zip(node.children, bodies, strict=True):
+                out += [self.p(next(k for k in item.children if isinstance(k, nodes.term))), *self.blocks(body.children)]
+            return out
         dl = E("dl")
         for item in node.children:
             term = next(k for k in item.children if isinstance(k, nodes.term))
@@ -1525,7 +1537,9 @@ def convert_chapter(chapter, ids, labels):
 def project_list():
     """The table of projects, which the RST book shows on its index page."""
     doc = parse(SRC / "index.rst")
-    return [s for s in doc.children if isinstance(s, nodes.section) and s.next_node(nodes.title).astext() == "Project List"]
+    found = [s for s in doc.findall(nodes.section) if s.next_node(nodes.title).astext() == "Project List"]
+    assert len(found) == 1
+    return found
 
 
 def convert_front(labels):

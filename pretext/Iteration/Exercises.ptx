@@ -74,16 +74,12 @@ myTests().main()
   <exercise xml:id="iter_ex_3" label="ex_3_3">
     <statement>
       <p>
-        <dl>
-          <li>
-            <title>Write a program that uses a for loop to print</title>
+        Write a program that uses a for loop to print
+      </p>
 
-            <p>
-              One of the months of the year is January One of the months of the
-              year is February One of the months of the year is March etc ...
-            </p>
-          </li>
-        </dl>
+      <p>
+        One of the months of the year is January One of the months of the year
+        is February One of the months of the year is March etc ...
       </p>
     </statement>
 

@@ -31,12 +31,13 @@ We have tried to make it as easy as possible for you to build and use this book.
 PreTeXt Version
 ===============
 
-The book is being converted to PreTeXt, chapter by chapter. The converted source is in ``pretext/``; until every chapter is there, ``_sources/`` is still the book, and it builds as described above. With the `PreTeXt-CLI <https://pretextbook.org>`_ installed:
+The whole book has been converted to PreTeXt, in ``pretext/``. For now ``_sources/`` is still what gets edited: converting a chapter again overwrites its files in ``pretext/``. With the `PreTeXt-CLI <https://pretextbook.org>`_ installed:
 
 1.  ``tools/rst2ptx.py GeneralIntro`` -- converts a chapter, overwriting its files in ``pretext/`` (needs ``uv``)
 2.  ``tools/check_ptx.py GeneralIntro`` -- compares the result with the RST
 3.  ``pretext validate web --engine salve`` -- checks the schema (without ``--engine salve`` it needs Java and jing)
 4.  ``pretext build web`` -- builds the book in ``output/web``
+5.  ``tools/check_build.py output/web`` -- checks that every interactive shows up in the built book
 
 What has no PreTeXt form is listed in ``tools/dropped.md``.
 

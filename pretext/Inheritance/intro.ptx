@@ -90,31 +90,28 @@ class Pet():
   </program>
 
   <p>
-    <dl>
-      <li>
-        <title>That code is exactly the same as the code defining the <c>Pet</c> class that you saw in the <xref ref="Tamagotchi" text="custom">Tamagotchi</xref> section, except that we've added a few things.</title>
+    That code is exactly the same as the code defining the <c>Pet</c> class that
+    you saw in the <xref ref="Tamagotchi" text="custom">Tamagotchi</xref>
+    section, except that we've added a few things.
+  </p>
 
+  <p>
+    <ul>
+      <li>
         <p>
-          <ul>
-            <li>
-              <p>
-                A new input to the constructor <ndash /> the <c>pet_type</c>
-                input parameter, which defaults to <c>"dog"</c>, and the
-                <c>self.pet_type</c> instance variable.
-              </p>
-            </li>
-            <li>
-              <p>
-                if..elif..else in the <c>self.mood()</c> method, such that
-                different types of pets (a dog, a cat, or any other type of
-                animal) express their moods and their hunger in slightly
-                different ways.
-              </p>
-            </li>
-          </ul>
+          A new input to the constructor <ndash /> the <c>pet_type</c> input
+          parameter, which defaults to <c>"dog"</c>, and the
+          <c>self.pet_type</c> instance variable.
         </p>
       </li>
-    </dl>
+      <li>
+        <p>
+          if..elif..else in the <c>self.mood()</c> method, such that different
+          types of pets (a dog, a cat, or any other type of animal) express
+          their moods and their hunger in slightly different ways.
+        </p>
+      </li>
+    </ul>
   </p>
 
   <p>

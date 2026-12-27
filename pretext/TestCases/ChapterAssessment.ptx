@@ -111,77 +111,74 @@
   <exercise label="ac_19_4_2">
     <statement>
       <p>
-        <dl>
-          <li>
-            <title>The class Student is supposed to accept two arguments in its constructor:</title>
+        The class Student is supposed to accept two arguments in its
+        constructor:
+      </p>
 
+      <p>
+        <ol>
+          <li>
             <p>
-              <ol>
-                <li>
-                  <p>
-                    A name string
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    An optional integer representing the number of years the
-                    student has been at Michigan (default:1)
-                  </p>
-                </li>
-              </ol>
+              A name string
             </p>
           </li>
           <li>
-            <title>Every student has three instance variables:</title>
-
             <p>
-              <ol>
-                <li>
-                  <p>
-                    <c>self.name</c> (set to the name provided)
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    <c>self.years_UM</c> (set to the number of years the student
-                    has been at Michigan)
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    <c>self.knowledge</c> (initialized to 0)
-                  </p>
-                </li>
-              </ol>
+              An optional integer representing the number of years the student
+              has been at Michigan (default:1)
+            </p>
+          </li>
+        </ol>
+      </p>
+
+      <p>
+        Every student has three instance variables:
+      </p>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              <c>self.name</c> (set to the name provided)
             </p>
           </li>
           <li>
-            <title>There are three methods:</title>
-
             <p>
-              <ul>
-                <li>
-                  <p>
-                    <c>.study()</c> should increase self.knowledge by 1 and
-                    return None
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    <c>.getKnowledge()</c> should return the value of
-                    self.knowledge
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    <c>.year_at_umich()</c> should return the value of
-                    self.years_UM
-                  </p>
-                </li>
-              </ul>
+              <c>self.years_UM</c> (set to the number of years the student has
+              been at Michigan)
             </p>
           </li>
-        </dl>
+          <li>
+            <p>
+              <c>self.knowledge</c> (initialized to 0)
+            </p>
+          </li>
+        </ol>
+      </p>
+
+      <p>
+        There are three methods:
+      </p>
+
+      <p>
+        <ul>
+          <li>
+            <p>
+              <c>.study()</c> should increase self.knowledge by 1 and return
+              None
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>.getKnowledge()</c> should return the value of self.knowledge
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>.year_at_umich()</c> should return the value of self.years_UM
+            </p>
+          </li>
+        </ul>
       </p>
 
       <p>

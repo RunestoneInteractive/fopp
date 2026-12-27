@@ -23,32 +23,30 @@
   </p>
 
   <p>
-    <dl>
-      <li>
-        <title>First, let's start with a class <c>Pet</c>. Each instance of the class will be one electronic pet for the user to take care of. Each instance will have a current state, consisting of three instance variables:</title>
+    First, let's start with a class <c>Pet</c>. Each instance of the class will
+    be one electronic pet for the user to take care of. Each instance will have
+    a current state, consisting of three instance variables:
+  </p>
 
+  <p>
+    <ul>
+      <li>
         <p>
-          <ul>
-            <li>
-              <p>
-                hunger, an integer
-              </p>
-            </li>
-            <li>
-              <p>
-                boredom, an integer
-              </p>
-            </li>
-            <li>
-              <p>
-                sounds, a list of strings, each a word that the pet has been
-                taught to say
-              </p>
-            </li>
-          </ul>
+          hunger, an integer
         </p>
       </li>
-    </dl>
+      <li>
+        <p>
+          boredom, an integer
+        </p>
+      </li>
+      <li>
+        <p>
+          sounds, a list of strings, each a word that the pet has been taught to
+          say
+        </p>
+      </li>
+    </ul>
   </p>
 
   <p>

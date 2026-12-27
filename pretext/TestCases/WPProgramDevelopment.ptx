@@ -18,17 +18,16 @@
   </p>
 
   <p>
-    <dl>
-      <li>
-        <title>If you write unit tests before doing the incremental development, you will be able to track your progress as the code passes more and more of the tests. Alternatively, you can write additional tests at each stage of incremental development.</title>
+    If you write unit tests before doing the incremental development, you will
+    be able to track your progress as the code passes more and more of the
+    tests. Alternatively, you can write additional tests at each stage of
+    incremental development.
+  </p>
 
-        <p>
-          Then you will be able to check whether any code change you make at a
-          later stage of development causes one of the earlier tests, which used
-          to pass, to not pass any more.
-        </p>
-      </li>
-    </dl>
+  <p>
+    Then you will be able to check whether any code change you make at a later
+    stage of development causes one of the earlier tests, which used to pass, to
+    not pass any more.
   </p>
 
   <p>

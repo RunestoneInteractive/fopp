@@ -15,78 +15,69 @@
         <ul>
           <li>
             <p>
-              <dl>
-                <li>
-                  <title>There are <c>num_human</c> human players and <c>num_computer</c> computer players.</title>
+              There are <c>num_human</c> human players and <c>num_computer</c>
+              computer players.
+            </p>
 
+            <p>
+              <ul>
+                <li>
                   <p>
-                    <ul>
-                      <li>
-                        <p>
-                          Every player has <em>some</em> amount of money ($0 at
-                          the start of the game)
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          Every player has a set of prizes (none at the start of
-                          the game)
-                        </p>
-                      </li>
-                    </ul>
+                    Every player has <em>some</em> amount of money ($0 at the
+                    start of the game)
                   </p>
                 </li>
-              </dl>
+                <li>
+                  <p>
+                    Every player has a set of prizes (none at the start of the
+                    game)
+                  </p>
+                </li>
+              </ul>
             </p>
           </li>
           <li>
             <p>
-              <dl>
-                <li>
-                  <title>The goal is to <alert>guess a phrase within a given category</alert>. For example:</title>
+              The goal is to <alert>guess a phrase within a given
+              category</alert>. For example:
+            </p>
 
+            <p>
+              <ul>
+                <li>
                   <p>
-                    <ul>
-                      <li>
-                        <p>
-                          Category: <alert>Artist &amp; Song</alert>
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          Phrase: <alert>Whitney Houston's I Will Always Love
-                          You</alert>
-                        </p>
-                      </li>
-                    </ul>
+                    Category: <alert>Artist &amp; Song</alert>
                   </p>
                 </li>
-              </dl>
+                <li>
+                  <p>
+                    Phrase: <alert>Whitney Houston's I Will Always Love
+                    You</alert>
+                  </p>
+                </li>
+              </ul>
             </p>
           </li>
           <li>
             <p>
-              <dl>
-                <li>
-                  <title>Players see the category and an obscured version of the phrase where every alphanumeric character in the phrase starts out as hidden (using underscores: <c>_</c>):</title>
+              Players see the category and an obscured version of the phrase
+              where every alphanumeric character in the phrase starts out as
+              hidden (using underscores: <c>_</c>):
+            </p>
 
+            <p>
+              <ul>
+                <li>
                   <p>
-                    <ul>
-                      <li>
-                        <p>
-                          Category: <alert>Artist &amp; Song</alert>
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          Phrase:
-                          <c>_______ _______'_ _ ____ ______ ____ ___</c>
-                        </p>
-                      </li>
-                    </ul>
+                    Category: <alert>Artist &amp; Song</alert>
                   </p>
                 </li>
-              </dl>
+                <li>
+                  <p>
+                    Phrase: <c>_______ _______'_ _ ____ ______ ____ ___</c>
+                  </p>
+                </li>
+              </ul>
             </p>
           </li>
           <li>
@@ -96,133 +87,110 @@
           </li>
           <li>
             <p>
-              <dl>
+              During their turn, every player spins the wheel to determine a
+              prize amount and:
+            </p>
+
+            <p>
+              <ul>
                 <li>
-                  <title>During their turn, every player spins the wheel to determine a prize amount and:</title>
+                  <p>
+                    If the wheel lands on a <alert>cash</alert> square, players
+                    may do one of three actions:
+                  </p>
 
                   <p>
                     <ul>
                       <li>
                         <p>
-                          <dl>
+                          <alert>Guess any letter</alert> that hasn't been
+                          guessed by typing a letter (a-z)
+                        </p>
+
+                        <p>
+                          <ul>
                             <li>
-                              <title>If the wheel lands on a <alert>cash</alert> square, players may do one of three actions:</title>
-
                               <p>
-                                <ul>
-                                  <li>
-                                    <p>
-                                      <dl>
-                                        <li>
-                                          <title><alert>Guess any letter</alert> that hasn't been guessed by typing a letter (a-z)</title>
-
-                                          <p>
-                                            <ul>
-                                              <li>
-                                                <p>
-                                                  Vowels (a, e, i, o, u) cost
-                                                  $250 to guess and can't be
-                                                  guessed if the player doesn't
-                                                  have enough money. All other
-                                                  letters are "free" to guess
-                                                </p>
-                                              </li>
-                                              <li>
-                                                <p>
-                                                  The player can guess any
-                                                  letter that hasn't been
-                                                  guessed and gets that cash
-                                                  amount for <em>every time</em>
-                                                  that letter appears in the
-                                                  phrase
-                                                </p>
-                                              </li>
-                                              <li>
-                                                <p>
-                                                  If there is a prize, the user
-                                                  also gets that prize (in
-                                                  addition to any prizes they
-                                                  already had)
-                                                </p>
-                                              </li>
-                                              <li>
-                                                <p>
-                                                  <dl>
-                                                    <li>
-                                                      <title>Example: The user lands on $500 and guesses 'W'</title>
-
-                                                      <p>
-                                                        There are three W's in
-                                                        the phrase, so the
-                                                        player wins $1500
-                                                      </p>
-                                                    </li>
-                                                  </dl>
-                                                </p>
-                                              </li>
-                                            </ul>
-                                          </p>
-                                        </li>
-                                      </dl>
-                                    </p>
-                                  </li>
-                                  <li>
-                                    <p>
-                                      <dl>
-                                        <li>
-                                          <title><alert>Guess the complete phrase</alert> by typing a phrase (anything over one character that isn't <c>'pass'</c>)</title>
-
-                                          <p>
-                                            <ul>
-                                              <li>
-                                                <p>
-                                                  If they are correct, they win
-                                                  the game
-                                                </p>
-                                              </li>
-                                              <li>
-                                                <p>
-                                                  If they are incorrect, it is
-                                                  the next player's turn
-                                                </p>
-                                              </li>
-                                            </ul>
-                                          </p>
-                                        </li>
-                                      </dl>
-                                    </p>
-                                  </li>
-                                  <li>
-                                    <p>
-                                      <alert>Pass</alert> their turn by entering
-                                      <c>'pass'</c>
-                                    </p>
-                                  </li>
-                                </ul>
+                                Vowels (a, e, i, o, u) cost $250 to guess and
+                                can't be guessed if the player doesn't have
+                                enough money. All other letters are "free" to
+                                guess
                               </p>
                             </li>
-                          </dl>
+                            <li>
+                              <p>
+                                The player can guess any letter that hasn't been
+                                guessed and gets that cash amount for <em>every
+                                time</em> that letter appears in the phrase
+                              </p>
+                            </li>
+                            <li>
+                              <p>
+                                If there is a prize, the user also gets that
+                                prize (in addition to any prizes they already
+                                had)
+                              </p>
+                            </li>
+                            <li>
+                              <p>
+                                Example: The user lands on $500 and guesses 'W'
+                              </p>
+
+                              <p>
+                                There are three W's in the phrase, so the player
+                                wins $1500
+                              </p>
+                            </li>
+                          </ul>
                         </p>
                       </li>
                       <li>
                         <p>
-                          If the wheel lands on <alert>"lose a turn"</alert>,
-                          the player loses their turn and the game moves on to
-                          the next player
+                          <alert>Guess the complete phrase</alert> by typing a
+                          phrase (anything over one character that isn't
+                          <c>'pass'</c>)
+                        </p>
+
+                        <p>
+                          <ul>
+                            <li>
+                              <p>
+                                If they are correct, they win the game
+                              </p>
+                            </li>
+                            <li>
+                              <p>
+                                If they are incorrect, it is the next player's
+                                turn
+                              </p>
+                            </li>
+                          </ul>
                         </p>
                       </li>
                       <li>
                         <p>
-                          If the wheel lands on <alert>"bankrupt"</alert>, the
-                          player loses their turn <em>and</em> loses their
-                          money. However, they keep all of the prizes they have
-                          won so far.
+                          <alert>Pass</alert> their turn by entering
+                          <c>'pass'</c>
                         </p>
                       </li>
                     </ul>
                   </p>
                 </li>
-              </dl>
+                <li>
+                  <p>
+                    If the wheel lands on <alert>"lose a turn"</alert>, the
+                    player loses their turn and the game moves on to the next
+                    player
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    If the wheel lands on <alert>"bankrupt"</alert>, the player
+                    loses their turn <em>and</em> loses their money. However,
+                    they keep all of the prizes they have won so far.
+                  </p>
+                </li>
+              </ul>
             </p>
           </li>
           <li>
@@ -478,23 +446,19 @@ Guessed:  {}""".format(category, obscuredPhrase, ', '.join(sorted(guessed)))
           </li>
           <li>
             <p>
-              <dl>
-                <li>
-                  <title><c>.__str__()</c>: Returns the player's name and prize money in the following format:</title>
+              <c>.__str__()</c>: Returns the player's name and prize money in
+              the following format:
+            </p>
 
+            <p>
+              <ul>
+                <li>
                   <p>
-                    <ul>
-                      <li>
-                        <p>
-                          <c>Steve ($1800)</c> (for a player with instance
-                          variables <c>.name == 'Steve'</c> and
-                          <c>prizeMoney == 1800</c>)
-                        </p>
-                      </li>
-                    </ul>
+                    <c>Steve ($1800)</c> (for a player with instance variables
+                    <c>.name == 'Steve'</c> and <c>prizeMoney == 1800</c>)
                   </p>
                 </li>
-              </dl>
+              </ul>
             </p>
           </li>
         </ul>
@@ -578,29 +542,26 @@ Guess a letter, phrase, or type 'exit' or 'pass':
         <ul>
           <li>
             <p>
-              <dl>
-                <li>
-                  <title>Semi-randomly decide whether to make a "good" move or a "bad" move on a given turn (a higher difficulty should make it more likely for the player to make a "good" move)</title>
+              Semi-randomly decide whether to make a "good" move or a "bad" move
+              on a given turn (a higher difficulty should make it more likely
+              for the player to make a "good" move)
+            </p>
 
+            <p>
+              <ul>
+                <li>
                   <p>
-                    <ul>
-                      <li>
-                        <p>
-                          If we decide to make a "bad" move, we'll randomly
-                          decide on a possible letter
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          If we decide to make a "good" move, we'll choose a
-                          letter according to their overall frequency in the
-                          English language
-                        </p>
-                      </li>
-                    </ul>
+                    If we decide to make a "bad" move, we'll randomly decide on
+                    a possible letter
                   </p>
                 </li>
-              </dl>
+                <li>
+                  <p>
+                    If we decide to make a "good" move, we'll choose a letter
+                    according to their overall frequency in the English language
+                  </p>
+                </li>
+              </ul>
             </p>
           </li>
           <li>
@@ -674,92 +635,79 @@ Guess a letter, phrase, or type 'exit' or 'pass':
           </li>
           <li>
             <p>
-              <dl>
-                <li>
-                  <title><c>.getPossibleLetters(guessed)</c>: This method should return a list of letters that can be guessed.</title>
+              <c>.getPossibleLetters(guessed)</c>: This method should return a
+              list of letters that can be guessed.
+            </p>
 
+            <p>
+              <ul>
+                <li>
                   <p>
-                    <ul>
-                      <li>
-                        <p>
-                          These should be characters that are in <c>LETTERS</c>
-                          (<c>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'</c>) but
-                          <alert>not</alert> in the <c>guessed</c> parameter.
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          Additionally, if this player doesn't have enough prize
-                          money to guess a vowel (<c>VOWEL_COST</c>), then
-                          vowels (<c>VOWELS</c>: <c>'AEIOU'</c>) should
-                          <alert>not</alert> be included
-                        </p>
-                      </li>
-                    </ul>
+                    These should be characters that are in <c>LETTERS</c>
+                    (<c>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'</c>) but <alert>not</alert>
+                    in the <c>guessed</c> parameter.
                   </p>
                 </li>
-              </dl>
+                <li>
+                  <p>
+                    Additionally, if this player doesn't have enough prize money
+                    to guess a vowel (<c>VOWEL_COST</c>), then vowels
+                    (<c>VOWELS</c>: <c>'AEIOU'</c>) should <alert>not</alert> be
+                    included
+                  </p>
+                </li>
+              </ul>
             </p>
           </li>
           <li>
             <p>
-              <dl>
+              <c>.getMove(category, obscuredPhrase, guessed)</c>: Should return
+              a valid move.
+            </p>
+
+            <p>
+              <ul>
                 <li>
-                  <title><c>.getMove(category, obscuredPhrase, guessed)</c>: Should return a valid move.</title>
+                  <p>
+                    Use the <c>.getPossibleLetters(guessed)</c> method described
+                    above.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    If there aren't any letters that can be guessed (this can
+                    happen if the only letters left to guess are vowels and the
+                    player doesn't have enough for vowels), return <c>'pass'</c>
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Use the <c>.smartCoinFlip()</c> method to decide whether to
+                    make a "good" or a "bad" move
+                  </p>
 
                   <p>
                     <ul>
                       <li>
                         <p>
-                          Use the <c>.getPossibleLetters(guessed)</c> method
-                          described above.
+                          If making a "good" move (<c>.smartCoinFlip()</c>
+                          returns <c>True</c>), then return the most frequent
+                          (highest index in <c>.SORTED_FREQUENCIES</c>) possible
+                          character
                         </p>
                       </li>
                       <li>
                         <p>
-                          If there aren't any letters that can be guessed (this
-                          can happen if the only letters left to guess are
-                          vowels and the player doesn't have enough for vowels),
-                          return <c>'pass'</c>
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          <dl>
-                            <li>
-                              <title>Use the <c>.smartCoinFlip()</c> method to decide whether to make a "good" or a "bad" move</title>
-
-                              <p>
-                                <ul>
-                                  <li>
-                                    <p>
-                                      If making a "good" move
-                                      (<c>.smartCoinFlip()</c> returns
-                                      <c>True</c>), then return the most
-                                      frequent (highest index in
-                                      <c>.SORTED_FREQUENCIES</c>) possible
-                                      character
-                                    </p>
-                                  </li>
-                                  <li>
-                                    <p>
-                                      If making a "bad" move
-                                      (<c>.smartCoinFlip()</c> returns
-                                      <c>False</c>), then return a random
-                                      character from the set of possible
-                                      characters (use <c>random.choice()</c>)
-                                    </p>
-                                  </li>
-                                </ul>
-                              </p>
-                            </li>
-                          </dl>
+                          If making a "bad" move (<c>.smartCoinFlip()</c>
+                          returns <c>False</c>), then return a random character
+                          from the set of possible characters (use
+                          <c>random.choice()</c>)
                         </p>
                       </li>
                     </ul>
                   </p>
                 </li>
-              </dl>
+              </ul>
             </p>
           </li>
         </ul>

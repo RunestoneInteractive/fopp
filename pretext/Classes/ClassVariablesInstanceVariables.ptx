@@ -76,57 +76,55 @@ print(p2.graph())
   </p>
 
   <p>
-    <dl>
-      <li>
-        <title>When the interpreter sees an expression of the form &lt;obj&gt;.&lt;varname&gt;, it:</title>
+    When the interpreter sees an expression of the form
+    &lt;obj&gt;.&lt;varname&gt;, it:
+  </p>
 
+  <p>
+    <ol>
+      <li>
         <p>
-          <ol>
-            <li>
-              <p>
-                Checks if the object has an instance variable set. If so, it
-                uses that value.
-              </p>
-            </li>
-            <li>
-              <p>
-                If it doesn't find an instance variable, it checks whether the
-                class has a class variable. If so it uses that value.
-              </p>
-            </li>
-            <li>
-              <p>
-                If it doesn't find an instance or a class variable, it creates a
-                runtime error (actually, it does one other check first, which
-                you will learn about in the next chapter).
-              </p>
-            </li>
-          </ol>
+          Checks if the object has an instance variable set. If so, it uses that
+          value.
         </p>
       </li>
       <li>
-        <title>When the interpreter sees an assignment statement of the form &lt;obj&gt;.&lt;varname&gt; = &lt;expr&gt;, it:</title>
-
         <p>
-          <ol>
-            <li>
-              <p>
-                Evaluates the expression on the right-hand side to yield some
-                python object;
-              </p>
-            </li>
-            <li>
-              <p>
-                Sets the instance variable &lt;varname&gt; of &lt;obj&gt; to be
-                bound to that python object. Note that an assignment statement
-                of this form never sets the class variable; it only sets the
-                instance variable.
-              </p>
-            </li>
-          </ol>
+          If it doesn't find an instance variable, it checks whether the class
+          has a class variable. If so it uses that value.
         </p>
       </li>
-    </dl>
+      <li>
+        <p>
+          If it doesn't find an instance or a class variable, it creates a
+          runtime error (actually, it does one other check first, which you will
+          learn about in the next chapter).
+        </p>
+      </li>
+    </ol>
+  </p>
+
+  <p>
+    When the interpreter sees an assignment statement of the form
+    &lt;obj&gt;.&lt;varname&gt; = &lt;expr&gt;, it:
+  </p>
+
+  <p>
+    <ol>
+      <li>
+        <p>
+          Evaluates the expression on the right-hand side to yield some python
+          object;
+        </p>
+      </li>
+      <li>
+        <p>
+          Sets the instance variable &lt;varname&gt; of &lt;obj&gt; to be bound
+          to that python object. Note that an assignment statement of this form
+          never sets the class variable; it only sets the instance variable.
+        </p>
+      </li>
+    </ol>
   </p>
 
   <p>
@@ -136,40 +134,37 @@ print(p2.graph())
   </p>
 
   <p>
-    <dl>
-      <li>
-        <title>In case you are curious, method definitions also create class variables. Thus, in the code above, graph becomes a class variable that is bound to a function/method object. p1.graph() is evaluated by:</title>
+    In case you are curious, method definitions also create class variables.
+    Thus, in the code above, graph becomes a class variable that is bound to a
+    function/method object. p1.graph() is evaluated by:
+  </p>
 
+  <p>
+    <ul>
+      <li>
         <p>
-          <ul>
-            <li>
-              <p>
-                looking up p1 and finding that it's an instance of Point
-              </p>
-            </li>
-            <li>
-              <p>
-                looking for an instance variable called graph in p1, but not
-                finding one
-              </p>
-            </li>
-            <li>
-              <p>
-                looking for a class variable called graph in p1's class, the
-                Point class; it finds a function/method object
-              </p>
-            </li>
-            <li>
-              <p>
-                Because of the () after the word graph, it invokes the
-                function/method object, with the parameter self bound to the
-                object p1 points to.
-              </p>
-            </li>
-          </ul>
+          looking up p1 and finding that it's an instance of Point
         </p>
       </li>
-    </dl>
+      <li>
+        <p>
+          looking for an instance variable called graph in p1, but not finding
+          one
+        </p>
+      </li>
+      <li>
+        <p>
+          looking for a class variable called graph in p1's class, the Point
+          class; it finds a function/method object
+        </p>
+      </li>
+      <li>
+        <p>
+          Because of the () after the word graph, it invokes the function/method
+          object, with the parameter self bound to the object p1 points to.
+        </p>
+      </li>
+    </ul>
   </p>
 
   <p>
