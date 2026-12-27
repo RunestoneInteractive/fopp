@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="CheckingOtherAssumptions" label="CheckingOtherAssumptions">
+  <title>Checking Other Assumptions</title>
+
+  <p>
+    We can also check other assumptions about the values of variables, in
+    addition to their types. For example, we could check that a list has fewer
+    than 10 items.
+  </p>
+
+  <program interactive="activecode" language="python" label="ac19_1b_3">
+    <code>
+lst = ['a', 'b', 'c']
+
+assert len(lst) &lt; 10
+</code>
+  </program>
+</section>

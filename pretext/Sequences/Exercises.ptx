@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="Sequences-Exercises" label="Sequences-Exercises">
+  <title>Exercises</title>
+
+  <exercise label="pp5_11_1" language="python" indentation="hide">
+    <statement>
+      <p>
+        Write a program that will print out the length of each item in the list
+        as well as the first and last characters of the item.
+      </p>
+    </statement>
+
+    <blocks>
+      <block>
+        <cline>weather = ["sunny", "cloudy", "partially sunny",</cline>
+        <cline>           "rainy", "storming", "windy", "foggy",</cline>
+        <cline>           "snowy", "hailing"]</cline>
+      </block>
+      <block>
+        <cline>for condition in weather:</cline>
+      </block>
+      <block>
+        <cline>    print("The word is", len(condition), "characters")</cline>
+      </block>
+      <block>
+        <cline>    first_char = condition[0]</cline>
+        <cline>    last_char = condition[-1]</cline>
+      </block>
+      <block>
+        <cline>    print("The first character is: " + first_char)</cline>
+        <cline>    print("The last character is: " + last_char)</cline>
+      </block>
+    </blocks>
+  </exercise>
+
+  <exercise label="pp5_11_2" language="python" indentation="hide">
+    <statement>
+      <p>
+        Write code to determine how many t's are in the following sentences.
+      </p>
+    </statement>
+
+    <blocks>
+      <block>
+        <cline>phrases = ["My, what a lovely day today is!",</cline>
+        <cline>"Have you mastered cooking yet? A tasty treat could be in your future.",</cline>
+        <cline>"Have you ever seen the leaves change color?"]</cline>
+      </block>
+      <block>
+        <cline>for sentence in phrases:</cline>
+      </block>
+      <block>
+        <cline>    print(sentence.count("t"))</cline>
+      </block>
+    </blocks>
+  </exercise>
+</exercises>

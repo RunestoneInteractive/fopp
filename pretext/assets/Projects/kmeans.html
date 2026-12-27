@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Visualizing K-Means Clustering</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" type="text/css" />
+</head>
+<body>
+<div>
+    <style>
+    .range-slider {
+    margin: 5px;
+    display: inline;
+    }
+
+    .range-slider-track {
+    width: 150px;
+    height: 15px;
+    display: inline-block;
+    position: relative;
+    }
+
+    .range-slider-track:before {
+    content: "";
+    /*display: block;*/
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: black;
+    }
+
+    .range-slider-track .dragger {
+    display: block;
+    width: 15px;
+    height: 15px;
+    border-radius: 15px;
+    position: absolute;
+    z-index: 2;
+    background-color: #428bca;
+    }
+
+    .no-select {
+    -webkit-touch-callout:none;
+    -webkit-user-select:none;
+    -khtml-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+    }
+
+    .k-means-header {
+    padding-left: 0px;
+    }
+
+    .kmeans-div {
+    width: 600px;
+    }
+
+    #kmeans-vis {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    height: 400px;
+    width: 400px;
+    border: 1px solid black;
+    }
+
+    #kmeans-vis #voronoi path {
+    fill-opacity: 0.2;
+    }
+
+    #num-clusters, #num-centroids {
+    border: 0px;
+    border-bottom: 1px solid black;
+    padding-left: 8px;
+    width: 30px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    background-color: #fcfcfc;
+    }
+
+    a {
+    margin-top: 5px;
+    cursor: pointer;
+    }
+
+    .step {
+    width: 160px;
+    }
+
+    .algorithm-start {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    }
+
+    .step-title {
+    padding-left: 10px;
+    padding-top: 10px;
+    font-size: 20px;
+    }
+
+    .step-description {
+    padding-left: 10px;
+    padding-bottom: 15px;
+    }
+
+    .active {
+    /*color: #428bca;*/
+    background-color: #fcf9ce;
+    /*font-weight: bold;*/
+    cursor: pointer;
+    padding-right: 5px;
+    }
+
+    hr {
+    margin-top: 30px;
+    border-top: 1px solid #ccc;
+    }
+
+    .data-header {
+    margin-top: 0px;
+    }
+
+    div.input {
+    width: 148px;
+    display: inline-block;
+    }
+
+    a.generate {
+    margin-left: 2px;
+    }
+
+    </style>
+    <div class='row col-xs-12'>
+    <h1> Visualizing K-Means Clustering </h1>
+    <br/>
+    </div>
+    <div class='row'>
+    <div class='col-xs-8'>
+        <div id='kmeans-vis'></div>
+        <div class='mean-square-error'>Mean square point-centroid distance: <span class='mean-square-value'>not yet calculated</span></div>
+    </div>
+    <div class='col-xs-4'>
+        <div class='row' style="max-width: 200px;">
+        <h3>Algorithm</h3>
+        <div class='algorithm-start'>
+            Repeat until convergence:
+        </div>
+        <div class='step-title closest active'>
+            Find closest centroid
+        </div>
+        <div class='step-description closest active'>
+            Find the closest centroid to each point, and group points that share the same closest centroid.
+        </div>
+        <div class='step-title update'>
+            Update centroid
+        </div>
+        <div class='step-description update'>
+            Update each centroid to be the mean of the points in its group.
+        </div>
+        <a class='step btn btn-primary find'>Find closest centroid</a>
+        <hr>
+        </div>
+
+    </div>
+        <div class='row'>
+        <div class='col-xs-6'>
+        <h3 class='data-header'>Data</h3>
+        Clustered points <div class='range-slider' id='range-slider'></div> Random
+        <br/>
+        <div class='input'>Number of clusters</div>: <input id='num-clusters' type='text' value='3'>
+        <br/>
+        <div class='input'>Number of centroids</div>: <input id='num-centroids' type='text' value='3'>
+        <br/>
+        <br />
+        </div>
+        <div class='col-xs-6'>
+        <a class='new-points btn btn-danger'>New points</a>
+        <a class='new-centroids btn btn-danger'>New centroids</a>
+        </div>
+
+    </div>
+    <footer>
+    Made by Karanveer Mohan, Source code on <a href='https://github.com/karanveerm/kmeans'>Github</a>.
+    </footer>
+</div>
+<script src='../static/d3.min.js'></script>
+<script src='../static/range-slider.js'></script>
+<script src='../static/kmeans.js'></script>
+</body>
+</html>

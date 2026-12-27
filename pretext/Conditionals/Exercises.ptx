@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="Conditionals-Exercises" label="Conditionals-Exercises">
+  <title>Exercises</title>
+
+  <exercise label="ac7_14_1">
+    <statement>
+      <p>
+        Write code that asks the user to enter a numeric score (0-100). In
+        response, it should print out the score and corresponding letter grade,
+        according to the table below.
+      </p>
+
+      <tabular>
+        <row header="yes">
+          <cell>Score</cell>
+          <cell>Grade</cell>
+        </row>
+        <row>
+          <cell>&gt;= 90</cell>
+          <cell>A</cell>
+        </row>
+        <row>
+          <cell>[80-90)</cell>
+          <cell>B</cell>
+        </row>
+        <row>
+          <cell>[70-80)</cell>
+          <cell>C</cell>
+        </row>
+        <row>
+          <cell>[60-70)</cell>
+          <cell>D</cell>
+        </row>
+        <row>
+          <cell>&lt; 60</cell>
+          <cell>F</cell>
+        </row>
+      </tabular>
+
+      <p>
+        The square and round brackets denote closed and open intervals. A closed
+        interval includes the number, and open interval excludes it. So 79.99999
+        gets grade C , but 80 gets grade B.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+scores = [77.51, 92.86, 98.01, 69.71, 78.52, 59.69, 60.49, 85.04, 87.33, 91.04]
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+import re
+import math
+class myTests(TestCaseGui):
+    def testOne(self):
+        output = self.getOutput().split('\n')
+        editor = self.getEditorText().split('\n')
+        float_re = r'[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?'
+        _grades=[]
+        for score in scores:
+            _score = float(score)
+            if _score &gt;= 90:
+                _grades.append('A')
+            elif _score &gt;= 80:
+                _grades.append('B')
+            elif _score &gt;= 70:
+                _grades.append('C')
+            elif _score &gt;= 60:
+                _grades.append('D')
+            else:
+                _grades.append('F')
+
+        self.assertEqual(grades, _grades)
+        # hardcode check
+        # LOOK FOR IF STATEMENTS
+        outer_ifs = re.findall(r'^(if[ (].*: *)$', self.getEditorText(), re.M)
+        outer_elifs = re.findall(r'^(elif[ (].*: *)$', self.getEditorText(), re.M)
+        outer_elses = re.findall(r'^(else *: *)$', self.getEditorText(), re.M)
+        inner_ifs = re.findall(r'^( +if[ (].*: *)$', self.getEditorText(), re.M)
+        inner_elifs = re.findall(r'^( +elif[ (].*: *)$', self.getEditorText(), re.M)
+        inner_elses = re.findall(r'^( +else *: *)$', self.getEditorText(), re.M)
+        self.assertTrue(len(outer_ifs)==0 and len(outer_elifs)==0 and len(outer_elses)==0 and
+                        len(inner_ifs)==1 and len(inner_elifs)==3 and len(inner_elses)==1,
+                'Checking if-statements')
+        # LOOK FOR for STATEMENTS
+        outer_loops = re.findall(r'^(for[ (].* in.*: *)$', self.getEditorText(), re.M)
+        inner_loops = re.findall(r'^( +for[ (].* in.*: *)$', self.getEditorText(), re.M)
+        self.assertTrue(len(outer_loops)==1 and len(inner_loops)==0, 'Checking for-statements')
+myTests().main()
+</tests>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="ans7_14_1">
+        <code>
+sc = input("Enter a score from 0 to 100 (decimal points are allowed)")
+fl_sc = float(sc)
+
+if fl_sc &lt; 60:
+    gr = "F"
+elif fl_sc &lt; 70:
+    gr = "D"
+elif fl_sc &lt; 80:
+    gr = "C"
+elif fl_sc &lt; 90:
+    gr = "B"
+else:
+    gr = "A"
+
+print("Score", fl_sc, "gets a grade of", gr)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise label="ac7_14_2">
+    <statement>
+      <p>
+        A year is a <alert>leap year</alert> if it is divisible by 4; however,
+        if the year can be evenly divided by 100, it is NOT a leap year, unless
+        the year is <alert>also</alert> evenly divisible by 400 then it is a
+        leap year. Write code that asks the user to input a year and output True
+        if it's a leap year, or False otherwise. Use if statements.
+      </p>
+
+      <tabular>
+        <row header="yes">
+          <cell>Year</cell>
+          <cell>Leap?</cell>
+        </row>
+        <row>
+          <cell>1944</cell>
+          <cell>True</cell>
+        </row>
+        <row>
+          <cell>2011</cell>
+          <cell>False</cell>
+        </row>
+        <row>
+          <cell>1986</cell>
+          <cell>False</cell>
+        </row>
+        <row>
+          <cell>1800</cell>
+          <cell>False</cell>
+        </row>
+        <row>
+          <cell>1900</cell>
+          <cell>False</cell>
+        </row>
+        <row>
+          <cell>2000</cell>
+          <cell>True</cell>
+        </row>
+        <row>
+          <cell>2056</cell>
+          <cell>True</cell>
+        </row>
+      </tabular>
+
+      <p>
+        Above are some examples of what the output should be for various inputs.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+years = [1967, 1900, 1400, 1628, 1701, 1217, 1359, 1300, 2000, 1054,
+1724, 1000, 1800, 1100, 2100, 1023, 1600, 1500, 1358, 1160,
+1700, 1744, 2009, 1200]
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+import re
+import math
+class myTests(TestCaseGui):
+    def testOne(self):
+        output = self.getOutput().split('\n')
+        editor = self.getEditorText().split('\n')
+        float_re = r'[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?'
+
+        _is_leap_year = []
+        for _year in years:
+            if _year % 4 == 0 :
+                if _year % 100 == 0:
+                    _is_leap_year.append( _year % 400 == 0)
+                else:
+                    _is_leap_year.append(True)
+            else:
+                _is_leap_year.append(False)
+
+        self.assertEqual(is_leap_year, _is_leap_year, 'Checking answer')
+
+        # hardcode check
+        float_re = r'[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?'
+        print_float_re = r'print\( *'+float_re+' *\)'
+        self.assertFalse(re.search(print_float_re, self.getEditorText()), 'Checking for hardcoding')
+        # LOOK FOR IF STATEMENTS
+        outer_ifs = re.findall(r'^(if[ (].*: *)$', self.getEditorText(), re.M)
+        outer_elifs = re.findall(r'^(elif[ (].*: *)$', self.getEditorText(), re.M)
+        outer_elses = re.findall(r'^(else *: *)$', self.getEditorText(), re.M)
+        inner_ifs = re.findall(r'^( +if[ (].*: *)$', self.getEditorText(), re.M)
+        inner_elifs = re.findall(r'^( +elif[ (].*: *)$', self.getEditorText(), re.M)
+        inner_elses = re.findall(r'^( +else *: *)$', self.getEditorText(), re.M)
+        self.assertTrue(len(outer_ifs)==0 and len(outer_elifs)==0 and len(outer_elses)==0 and len(inner_ifs)&gt;=1 and len(inner_elifs)&gt;=0 and len(inner_elses)&gt;=0, 'Checking if-statements')
+        # LOOK FOR for STATEMENTS
+        outer_loops = re.findall(r'^(for[ (].* in.*: *)$', self.getEditorText(), re.M)
+        inner_loops = re.findall(r'^( +for[ (].* in.*: *)$', self.getEditorText(), re.M)
+        self.assertTrue(len(outer_loops)==1 and len(inner_loops)==0, 'Checking for-statements')
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="ac7_14_3">
+    <statement>
+      <p>
+        What do these expressions evaluate to?
+      </p>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              <c>3 == 3</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>3 != 3</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>3 &gt;= 4</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>not (3 &lt; 4)</c>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              True
+            </p>
+          </li>
+          <li>
+            <p>
+              False
+            </p>
+          </li>
+          <li>
+            <p>
+              False
+            </p>
+          </li>
+          <li>
+            <p>
+              False
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ac7_14_4">
+    <statement>
+      <p>
+        Give the <alert>logical opposites</alert> of these conditions, meaning
+        an expression that would produce False whenever this expression produces
+        True, and vice versa. You are not allowed to use the <c>not</c>
+        operator.
+      </p>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              <c>a &gt; b</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>a &gt;= b</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>a &gt;= 18  and  day == 3</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>a &gt;= 18  or  day != 3</c>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+  </exercise>
+
+  <exercise label="ac7_14_5">
+    <statement>
+      <p>
+        Provided are the lengths of two sides of a right-angled triangle. Assign
+        the length of the hypotenuse the the variable <c>hypo_len</c>. (Hint:
+        <c>x ** 0.5</c> will return the square root, or use <c>sqrt</c> from the
+        math module)
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python" codelens="no">
+      <code>
+side1 = 3
+side2 = 4
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+    def testOne(self):
+        self.assertEqual(hypo_len,5,"Testing that hypo_len has been set correctly")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="ac7_14_6">
+    <!-- practice: T; topics: Conditionals/TheAccumulatorPatternwithConditionals -->
+    <statement>
+      <p>
+        Provided is a list of numbers. For each of the numbers in the list,
+        determine whether they are even. If the number is even, add <c>True</c>
+        to a new list called <c>is_even</c>. If the number is odd, then add
+        <c>False</c>.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python" codelens="no">
+      <code>
+num_lst = [3, 20, -1, 9, 10]
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+     def testOne(self):
+         self.assertEqual(is_even, [False, True, False, False, True],"Testing that is_even is set correctly.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="ac7_14_7">
+    <!-- practice: T; topics: Conditionals/TheAccumulatorPatternwithConditionals -->
+    <statement>
+      <p>
+        Provided is a list of numbers. For each of the numbers in the list,
+        determine whether they are odd. If the number is odd, add <c>True</c> to
+        a new list called <c>is_odd</c>. If the number is even, then add
+        <c>False</c>.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python" codelens="no">
+      <code>
+num_lst = [3, 20, -1, 9, 10]
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+import re
+
+class myTests(TestCaseGui):
+    def testOne(self):
+        self.assertEqual(is_odd, [True, False, True, True, False],"Testing that is_odd is set correctly.")
+
+        # LOOK FOR IF STATEMENTS
+        outer_ifs = re.findall(r'^(if[ (].*: *)$', self.getEditorText(), re.M)
+        outer_elifs = re.findall(r'^(elif[ (].*: *)$', self.getEditorText(), re.M)
+        outer_elses = re.findall(r'^(else *: *)$', self.getEditorText(), re.M)
+        inner_ifs = re.findall(r'^( +if[ (].*: *)$', self.getEditorText(), re.M)
+        inner_elifs = re.findall(r'^( +elif[ (].*: *)$', self.getEditorText(), re.M)
+        inner_elses = re.findall(r'^( +else *: *)$', self.getEditorText(), re.M)
+        self.assertTrue(len(outer_ifs)==0 and len(outer_elifs)==0 and len(outer_elses)==0 and len(inner_ifs)==1 and len(inner_elifs)==0 and len(inner_elses)==1, 'Checking if-statements')
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="ac7_14_8">
+    <statement>
+      <p>
+        Given the lengths of three sides of a triange, determine whether the
+        triangle is right angled. If it is, the assign <c>True</c> to the
+        variable <c>is_rightangled</c>. If it's not, then assign <c>False</c> to
+        the variable <c>is_rightangled</c>.
+      </p>
+
+      <p>
+        Hint: floating point arithmetic is not always exactly accurate, so it is
+        not safe to test floating point numbers for equality. If a good
+        programmer wants to know whether <c>x</c> is equal or close enough to
+        <c>y</c>, they would probably code it up as
+      </p>
+
+      <program language="python">
+        <code>
+if  abs(x - y) &lt; 0.001:      # if x is approximately equal to y
+    ...
+</code>
+      </program>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+a = 5
+b = 6
+c = 8
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+import re
+import math
+class myTests(TestCaseGui):
+    def testOne(self):
+        output = self.getOutput().split('\n')
+        editor = self.getEditorText().split('\n')
+        float_re = r'[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?'
+
+        _is_rightangled = False
+        if abs(a**2 + b**2 - c**2) &lt; 1e-7:
+            _is_rightangled = True
+        elif abs(a**2 - b**2 + c**2) &lt; 1e-7:
+            _is_rightangled = True
+        elif abs(-a**2 + b**2 + c**2) &lt; 1e-7:
+            _is_rightangled = True
+
+        self.assertEqual(is_rightangled, _is_rightangled, 'Checking answer')
+
+        # hardcode check
+        float_re = r'[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?'
+        print_float_re = r'print\( *'+float_re+' *\)'
+        self.assertFalse(re.search(print_float_re, self.getEditorText()), 'Checking for hardcoding')
+            # LOOK FOR IF STATEMENTS
+        outer_ifs = re.findall(r'^(if[ (].*: *)$', self.getEditorText(), re.M)
+        outer_elifs = re.findall(r'^(elif[ (].*: *)$', self.getEditorText(), re.M)
+        outer_elses = re.findall(r'^(else *: *)$', self.getEditorText(), re.M)
+        inner_ifs = re.findall(r'^( +if[ (].*: *)$', self.getEditorText(), re.M)
+        inner_elifs = re.findall(r'^( +elif[ (].*: *)$', self.getEditorText(), re.M)
+        inner_elses = re.findall(r'^( +else *: *)$', self.getEditorText(), re.M)
+        self.assertTrue(len(outer_ifs)&gt;=1 and len(outer_elifs)&gt;=0 and len(outer_elses)&gt;=0 and
+                        len(inner_ifs)&gt;=0 and len(inner_elifs)&gt;=0 and len(inner_elses)&gt;=0,
+                'Checking if-statements')
+        # LOOK FOR for STATEMENTS
+        outer_loops = re.findall(r'^(for[ (].* in.*: *)$', self.getEditorText(), re.M)
+        inner_loops = re.findall(r'^( +for[ (].* in.*: *)$', self.getEditorText(), re.M)
+        self.assertTrue(len(outer_loops)&gt;=0 and len(inner_loops)&gt;=0, 'Checking for-statements')
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="ac7_14_9">
+    <statement>
+      <p>
+        Implement the calculator for the date of Easter.
+      </p>
+
+      <p>
+        The following algorithm computes the date for Easter Sunday for any year
+        between 1900 to 2099.
+      </p>
+
+      <p>
+        Ask the user to enter a year. Compute the following:
+      </p>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              a = year % 19
+            </p>
+          </li>
+          <li>
+            <p>
+              b = year % 4
+            </p>
+          </li>
+          <li>
+            <p>
+              c = year % 7
+            </p>
+          </li>
+          <li>
+            <p>
+              d = (19 * a + 24) % 30
+            </p>
+          </li>
+          <li>
+            <p>
+              e = (2 * b + 4 * c + 6 * d + 5) % 7
+            </p>
+          </li>
+          <li>
+            <p>
+              dateofeaster = 22 + d + e
+            </p>
+          </li>
+        </ol>
+      </p>
+
+      <p>
+        Special note: The algorithm can give a date in April. You will know that
+        the date is in April if the calculation gives you an answer greater than
+        31. (You'll need to adjust) Also, if the year is one of four special
+        years (1954, 1981, 2049, or 2076) then subtract 7 from the date.
+      </p>
+
+      <p>
+        Your program should print an error message if the user provides a date
+        that is out of range.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer_ex_6_13">
+        <code>
+year = int(input("Please enter a year"))
+if year &gt;= 1900 and year &lt;= 2099:
+    a = year % 19
+    b = year % 4
+    c = year % 7
+    d = (19*a + 24) % 30
+    e = (2*b + 4*c + 6*d + 5) % 7
+    dateofeaster = 22 + d + e
+
+    if year == 1954 or year == 2981 or year == 2049 or year == 2076:
+        dateofeaster = dateofeaster - 7
+
+    if dateofeaster &gt; 31:
+        print("April", dateofeaster - 31)
+    else:
+        print("March", dateofeaster)
+else:
+    print("ERROR...year out of range")
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise label="ac7_14_10">
+    <statement>
+      <p>
+        Get the user to enter some text and print out True if it's a palindrome,
+        False otherwise. (Hint: Start by reversing the input string, and then
+        use the == operator to compare two values to see if they are the same)
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+  </exercise>
+
+  <exercise label="pp7_14_11" language="python" indentation="hide">
+    <statement>
+      <p>
+        Write a program that will print out a greeting to each student in the
+        list. This list should also keep track of how many students have been
+        greeted and note that each time a new student has been greeted. When
+        only one student has entered, the program should say "The first student
+        has entered!". Afterwards, the program should say "There are {number
+        here} students in the classroom!".
+      </p>
+    </statement>
+
+    <blocks>
+      <block>
+        <cline>students = ["Jay", "Stacy", "Iman", "Trisha", "Ahmed", "Daniel", "Shadae", "Tosin", "Charlotte"]</cline>
+      </block>
+      <block>
+        <cline>num_students = 0</cline>
+      </block>
+      <block>
+        <cline>for student in students:</cline>
+      </block>
+      <block>
+        <cline>    print("Welcome to class, " + student)</cline>
+        <cline>    num_students += 1</cline>
+      </block>
+      <block>
+        <cline>    if num_students == 1:</cline>
+        <cline>        print("The first student has entered!")</cline>
+      </block>
+      <block>
+        <cline>    elif num_students &gt; 1:</cline>
+        <cline>        print("There are " + str(num_students) + " students in the classroom!")</cline>
+      </block>
+    </blocks>
+  </exercise>
+
+  <exercise label="pp7_14_12" language="python" indentation="hide">
+    <statement>
+      <p>
+        Piece together a program so that it can successfully print out one print
+        statement, given the value of x.
+      </p>
+    </statement>
+
+    <blocks>
+      <block>
+        <cline>x = 16</cline>
+      </block>
+      <block>
+        <cline>if x &gt; 10:</cline>
+      </block>
+      <block>
+        <cline>    if x &gt; 20:</cline>
+        <cline>        print("This is a large number!")</cline>
+      </block>
+      <block>
+        <cline>    else:</cline>
+        <cline>        print("This is a pretty big number.")</cline>
+      </block>
+    </blocks>
+  </exercise>
+</exercises>

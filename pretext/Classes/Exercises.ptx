@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="Classes-Exercises" label="Classes-Exercises">
+  <title>Exercises</title>
+
+  <exercise xml:id="classes_ex_1" label="ch_cl_01">
+    <statement>
+      <p>
+        Add a method <c>reflect_x</c> to Point which returns a new Point, one
+        which is the reflection of the point about the x-axis. For example,
+        <c>Point(3, 5).reflect_x()</c> is (3, -5)
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+class Point:
+    """ Point class for representing and manipulating x,y coordinates. """
+
+    def __init__(self, initX, initY):
+
+        self.x = initX
+        self.y = initY
+
+    def getX(self):
+        return self.x
+
+    def getY(self):
+        return self.y
+
+    def distanceFromOrigin(self):
+        return ((self.x ** 2) + (self.y ** 2)) ** 0.5
+
+    def move(self, dx, dy):
+        self.x = self.x + dx
+        self.y = self.y + dy
+
+    def __str__(self):
+        return str(self.x)+","+str(self.y)
+</code>
+    </program>
+  </exercise>
+
+  <exercise xml:id="classes_ex_2" label="ch_cl_02">
+    <statement>
+      <p>
+        Add a method called <c>move</c> that will take two parameters, call them
+        <c>dx</c> and <c>dy</c>. The method will cause the point to move in the
+        x and y direction the number of units given. (Hint: you will change the
+        values of the state of the point)
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+class Point:
+    """ Point class for representing and manipulating x,y coordinates. """
+
+    def __init__(self, initX, initY):
+
+        self.x = initX
+        self.y = initY
+
+    def getX(self):
+        return self.x
+
+    def getY(self):
+        return self.y
+
+    def distanceFromOrigin(self):
+        return ((self.x ** 2) + (self.y ** 2)) ** 0.5
+
+    # Put your new method here
+
+    def __str__(self):
+        return str(self.x)+","+str(self.y)
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+import re
+class myTests(TestCaseGui):
+    def testOne(self):
+        class _Point:
+
+            def __init__(self, initX, initY):
+
+                self.x = initX
+                self.y = initY
+
+            def getX(self):
+                return self.x
+
+            def getY(self):
+                return self.y
+
+            def distanceFromOrigin(self):
+                return ((self.x ** 2) + (self.y ** 2)) ** 0.5
+
+            def move(self, dx, dy):
+                self.x += dx
+                self.y += dy
+
+            def __str__(self):
+                return str(self.x)+","+str(self.y)
+
+
+            def test_point(pt, dx, dy):
+                point = Point(pt[0], pt[1])
+                _point= _Point(pt[0], pt[1])
+                point.move(dx, dy)
+                _point.move(dx, dy)
+                self.assertAlmostEqual(point.x, _point.x, 7,
+                    'Checking x for Point({}, {}).move({}, {})'.format(pt[0], pt[1], dx, dy))
+                self.assertAlmostEqual(point.y, _point.y, 7,
+                    'Checking y for Point({}, {}).move({}, {})'.format(pt[0], pt[1], dx, dy))
+            test_point([0.29, 0.87], 0.8, 0.2)
+            test_point([0.13, 0.95], 0.89, 0.32)
+myTests().main()
+</tests>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="ch_cl_02_answer">
+        <code>
+class Point:
+    """ Point class for representing and manipulating x,y coordinates. """
+
+    def __init__(self, initX, initY):
+
+        self.x = initX
+        self.y = initY
+
+    def getX(self):
+        return self.x
+
+    def getY(self):
+        return self.y
+
+    def distanceFromOrigin(self):
+        return ((self.x ** 2) + (self.y ** 2)) ** 0.5
+
+    def move(self, dx, dy):
+        self.x = self.x + dx
+        self.y = self.y + dy
+
+    def __str__(self):
+        return str(self.x)+","+str(self.y)
+
+
+p = Point(7,6)
+print(p)
+p.move(5,10)
+print(p)
+</code>
+      </program>
+    </solution>
+  </exercise>
+</exercises>

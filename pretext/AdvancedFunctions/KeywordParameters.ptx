@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="KeywordParameters" label="KeywordParameters">
+  <title>Keyword Parameters</title>
+
+  <introduction>
+    <p>
+      In the previous section, on
+      <xref ref="OptionalParameters" text="custom">Optional Parameters</xref>
+      you learned how to define default values for formal parameters, which made
+      it optional to provide values for those parameters when invoking the
+      functions.
+    </p>
+
+    <p>
+      In this chapter, you'll see one more way to invoke functions with optional
+      parameters, with keyword-based parameter passing. This is particularly
+      convenient when there are several optional parameters and you want to
+      provide a value for one of the later parameters while not providing a
+      value for the earlier ones.
+    </p>
+
+    <p>
+      The online official python documentation includes a tutorial on optional
+      parameters which covers the topic quite well. Please read the content
+      there:
+      <url href="http://docs.python.org/3/tutorial/controlflow.html#keyword-arguments" visual="docs.python.org/3/tutorial/controlflow.html#keyword-arguments">Keyword
+      arguments</url>
+    </p>
+
+    <p>
+      Don't worry about the <c>def cheeseshop(kind, *arguments, **keywords):</c>
+      example. You should be able to get by without understanding
+      <c>*parameters</c> and <c>**parameters</c> in this course. But do make
+      sure you understand the stuff above that.
+    </p>
+
+    <p>
+      The basic idea of passing arguments by keyword is very simple. When
+      invoking a function, inside the parentheses there are always 0 or more
+      values, separated by commas. With keyword arguments, some of the values
+      can be of the form <c>paramname = &lt;expr&gt;</c> instead of just
+      <c>&lt;expr&gt;</c>. Note that when you have
+      <c>paramname = &lt;expr&gt;</c> in a function definition, it is defining
+      the default value for a parameter when no value is provided in the
+      invocation; when you have <c>paramname = &lt;expr&gt;</c> in the
+      invocation, it is supplying a value, overriding the default for that
+      paramname.
+    </p>
+
+    <p>
+      To make it easier to follow the details of the examples in the official
+      python tutorial, you can step through them in CodeLens.
+    </p>
+
+    <program label="keyword_params_1" interactive="codelens" language="python">
+      <code>
+def parrot(voltage, state='a stiff', action='voom', type='Norwegian Blue'):
+    print("-- This parrot wouldn't" + action,)
+    print("if you put" + str(voltage) + "volts through it.")
+    print("-- Lovely plumage, the" +  type)
+    print("-- It's " + state + "!")
+
+parrot(1000)                                          # 1 positional argument
+parrot(voltage=1000)                                  # 1 keyword argument
+parrot(voltage=1000000, action='VOOOOOM')             # 2 keyword arguments
+parrot(action='VOOOOOM', voltage=1000000)             # 2 keyword arguments
+parrot('a million', 'bereft of life', 'jump')         # 3 positional arguments
+parrot('a thousand', state='pushing up the daisies')  # 1 positional, 1 keyword
+</code>
+    </program>
+
+    <p>
+      As you step through it, each time the function is invoked, make a
+      prediction about what each of the four parameter values will be during
+      execution of lines 2-5. Then, look at the stack frame to see what they
+      actually are during the execution.
+    </p>
+
+    <note>
+      <p>
+        Note that we have yet another, slightly different use of the = sign
+        here. As a stand-alone, top-level statement, <c>x=3</c>, the variable x
+        is set to 3. Inside the parentheses that invoke a function, <c>x=3</c>
+        says that 3 should be bound to the local variable x in the stack frame
+        for the function invocation. Inside the parentheses of a function
+        definition, <c>x=3</c> says that 3 should be the value for x in every
+        invocation of the function where no value is explicitly provided for x.
+      </p>
+    </note>
+  </introduction>
+
+  <subsection xml:id="KeywordParameters-keyword-parameters-with-format">
+    <title>Keyword Parameters with .format</title>
+
+    <p>
+      Earlier you learned how to use the <c>format</c> method for strings, which
+      allows you to structure strings like fill-in-the-blank sentences. Now that
+      you've learned about optional and keyword parameters, we can introduce a
+      new way to use the <c>format</c> method.
+    </p>
+
+    <p>
+      This other option is to specifically refer to keywords for interpolation
+      values, like below.
+    </p>
+
+    <program interactive="activecode" language="python" label="ac15_2_1">
+      <code>
+names_scores = [("Jack",[67,89,91]),("Emily",[72,95,42]),("Taylor",[83,92,86])]
+for name, scores in names_scores:
+    print("The scores {nm} got were: {s1},{s2},{s3}.".format(nm=name,s1=scores[0],s2=scores[1],s3=scores[2]))
+</code>
+    </program>
+
+    <p>
+      Sometimes, you may want to use the <c>.format</c> method to insert the
+      same value into a string multiple times. You can do this by simply passing
+      the same string into the format method, assuming you have included
+      <c>{}</c> s in the string everywhere you want to interpolate them. But you
+      can also use positional passing references to do this! The order in which
+      you pass arguments into the <c>format</c> method matters: the first one is
+      argument <c>0</c>, the second is argument <c>1</c>, and so on.
+    </p>
+
+    <p>
+      For example,
+    </p>
+
+    <program interactive="activecode" language="python" label="ac15_2_2">
+      <code>
+# this works
+names = ["Jack","Jill","Mary"]
+for n in names:
+    print("'{}!' she yelled. '{}! {}, {}!'".format(n,n,n,"say hello"))
+
+# but this also works!
+names = ["Jack","Jill","Mary"]
+for n in names:
+    print("'{0}!' she yelled. '{0}! {0}, {1}!'".format(n,"say hello"))
+</code>
+    </program>
+
+    <p>
+      <alert>Check your understanding</alert>
+    </p>
+
+    <!-- practice: T -->
+    <exercise label="question15_2_1">
+      <statement>
+        <p>
+          What value will be printed for z?
+        </p>
+
+        <program language="python">
+          <code>
+initial = 7
+def f(x, y = 3, z = initial):
+    print("x, y, z are:", x, y, z)
+
+f(2, 5)
+</code>
+        </program>
+      </statement>
+
+      <choices>
+        <choice>
+          <statement>
+            <p>
+              2
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              2 is bound to x, not z
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              3
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              3 is the default value for y, not z
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              5
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              5 is bound to y, not z
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              7
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              2 is bound x, 5 to y, and z gets its default value, 7
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Runtime error since not enough values are passed in the call to f
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              z has a default value in the function definition, so it's optional
+              to pass a value for it.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <!-- practice: T -->
+    <exercise label="question15_2_2">
+      <statement>
+        <p>
+          What value will be printed for y?
+        </p>
+
+        <program language="python">
+          <code>
+initial = 7
+def f(x, y = 3, z = initial):
+    print("x, y, z are:", x, y, z)
+
+f(2, z = 10)
+</code>
+        </program>
+      </statement>
+
+      <choices>
+        <choice>
+          <statement>
+            <p>
+              2
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              2 is bound to x, not y
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              3
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              3 is the default value for y, and no value is specified for y,
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              5
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              say what?
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              10
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              10 is the second value passed, but it is bound to z, not y.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Runtime error since no value is provided for y, which comes before
+              z
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              That's the beauty of passing parameters with keywords; you can
+              skip some parameters and they get their default values.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <!-- practice: T -->
+    <exercise label="question15_2_3">
+      <statement>
+        <p>
+          What value will be printed for x?
+        </p>
+
+        <program language="python">
+          <code>
+initial = 7
+def f(x, y = 3, z = initial):
+    print("x, y, z are:", x, y, z)
+
+f(2, x=5)
+</code>
+        </program>
+      </statement>
+
+      <choices>
+        <choice>
+          <statement>
+            <p>
+              2
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              2 is bound to x since it's the first value, but so is 5, based on
+              keyword.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              3
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              5
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              5 is bound to x by keyword, but 2 is also bound to it by virtue of
+              being the value and not having a keyword. In the online
+              environment, it actually allows this, but not in a proper python
+              interpreter.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              7
+            </p>
+          </statement>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Runtime error since two different values are provided for x
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              2 is bound to x since it's the first value, but so is 5, based on
+              keyword.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <!-- practice: T -->
+    <exercise label="question15_2_4">
+      <statement>
+        <p>
+          What value will be printed for z?
+        </p>
+
+        <program language="python">
+          <code>
+initial = 7
+def f(x, y = 3, z = initial):
+    print ("x, y, z are:", x, y, z)
+initial = 0
+f(2)
+</code>
+        </program>
+      </statement>
+
+      <choices>
+        <choice>
+          <statement>
+            <p>
+              2
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              2 is bound to x, no z
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              7
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              the default value for z is determined at the time the function is
+              defined; at that time initial has the value 7.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              0
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              the default value for z is determined at the time the function is
+              defined, not when it is invoked.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Runtime error since two different values are provided for initial.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              there's nothing wrong with reassigning the value of a variable at
+              a later time.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <!-- practice: T -->
+    <exercise label="question15_2_5">
+      <statement>
+        <p>
+          What value will be printed below?
+        </p>
+
+        <program language="python">
+          <code>
+names = ["Alexey", "Catalina", "Misuki", "Pablo"]
+print("'{first}!' she yelled. 'Come here, {first}! {f_one}, {f_two}, and {f_three} are here!'".format(first = names[1], f_one = names[0], f_two = names[2], f_three = names[3]))
+</code>
+        </program>
+      </statement>
+
+      <choices>
+        <choice>
+          <statement>
+            <p>
+              'first!' she yelled. 'Come here, first! f_one, f_two, and f_three
+              are here!'
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Remember, the values inside of {} are variable names. The values
+              of the variables will be used.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              'Alexey!' she yelled. 'Come here, Alexey! Catalina, Misuki, and
+              Pablo are here!'
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Look again at what value is set to the variable first.
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              'Catalina!' she yelled. 'Come here, Catalina! Alexey, Misuki, and
+              Pablo are here!'
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Yes, the keyword parameters will determine the order of the
+              strings.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              There is an error. You cannot repeatedly use the keyword
+              parameters.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              This is not an error, you can do that in Python!
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <!-- practice: T -->
+    <exercise label="ac15_2_3">
+      <statement>
+        <p>
+          <alert>5.</alert> Define a function called <c>multiply</c>. It should
+          have one required parameter, a string. It should also have one
+          optional parameter, an integer, named <c>mult_int</c>, with a default
+          value of 10. The function should return the string multiplied by the
+          integer. (i.e.: Given inputs "Hello", mult_int=3, the function should
+          return "HelloHelloHello")
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python">
+        <code>
+def multiply():
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testOne(self):
+      self.assertEqual(multiply("Hello", mult_int = 3), "HelloHelloHello", "Testing the function multiply on inputs 'Hello', 3.")
+      self.assertEqual(multiply("Goodbye"), "GoodbyeGoodbyeGoodbyeGoodbyeGoodbyeGoodbyeGoodbyeGoodbyeGoodbyeGoodbye", "Testing the function mulitply on input 'Goodbye'.")
+
+myTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <!-- practice: T -->
+    <exercise label="ac15_2_4">
+      <statement>
+        <p>
+          <alert>6.</alert> Currently the function is supposed to take 1
+          required parameter, and 2 optional parameters, however the code
+          doesn't work because a parameter name without a default value follows
+          a parameter name with a default value. Fix the code so that it passes
+          the test. This should only require changing one line of code.
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python">
+        <code>
+def waste(var = "Water", mar, marble = "type"):
+    final_string = var + " " + marble + " " + mar
+    return final_string
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testOne(self):
+      self.assertEqual(waste("Pokemon"), "Water type Pokemon", "Testing that waste returns the correct string on input 'Pokemon'")
+
+myTests().main()
+</tests>
+      </program>
+    </exercise>
+  </subsection>
+</section>

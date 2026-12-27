@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="Stringsandforloops" label="Stringsandforloops">
+  <title>Strings and <c>for</c> loops</title>
+
+  <p>
+    Since a string is simply a sequence of characters, the <c>for</c> loop
+    iterates over each character automatically. (As always, try to predict what
+    the output will be from this code before your run it.)
+  </p>
+
+  <program interactive="activecode" language="python" label="ac6_4_1">
+    <code>
+for achar in "Go Spot Go":
+    print(achar)
+</code>
+  </program>
+
+  <p>
+    The loop variable <c>achar</c> is automatically reassigned each character in
+    the string "Go Spot Go". We will refer to this type of sequence iteration as
+    <term>iteration by item</term>. Note that the for loop processes the
+    characters in a string or items in a sequence one at a time from left to
+    right.
+  </p>
+
+  <p>
+    <alert>Check your understanding</alert>
+  </p>
+
+  <!-- practice: T -->
+  <exercise label="question6_4_1">
+    <statement>
+      <p>
+        How many times is the word HELLO printed by the following statements?
+      </p>
+
+      <program language="python">
+        <code>
+s = "python rocks"
+for ch in s:
+   print("HELLO")
+</code>
+      </program>
+    </statement>
+
+    <choices>
+      <choice>
+        <statement>
+          <p>
+            10
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Iteration by item will process once for each item in the sequence.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            11
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            The blank is part of the sequence.
+          </p>
+        </feedback>
+      </choice>
+      <choice correct="yes">
+        <statement>
+          <p>
+            12
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Yes, there are 12 characters, including the blank.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Error, the for statement needs to use the range function.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            The for statement can iterate over a sequence item by item.
+          </p>
+        </feedback>
+      </choice>
+    </choices>
+  </exercise>
+
+  <!-- practice: T -->
+  <exercise label="question6_4_2">
+    <statement>
+      <p>
+        How many times is the word HELLO printed by the following statements?
+      </p>
+
+      <program language="python">
+        <code>
+s = "python rocks"
+for ch in s[3:8]:
+   print("HELLO")
+</code>
+      </program>
+    </statement>
+
+    <choices>
+      <choice>
+        <statement>
+          <p>
+            4
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Slice returns a sequence that can be iterated over.
+          </p>
+        </feedback>
+      </choice>
+      <choice correct="yes">
+        <statement>
+          <p>
+            5
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Yes, The blank is part of the sequence returned by slice.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            6
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Check the result of s[3:8]. It does not include the item at index 8.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Error, the for statement cannot use slice.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Slice returns a sequence.
+          </p>
+        </feedback>
+      </choice>
+    </choices>
+  </exercise>
+</section>

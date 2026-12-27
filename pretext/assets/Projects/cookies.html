@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cookies in two bowls</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
+<script src="../static/excel-formula.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jexcel/2.0.2/js/jquery.jexcel.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jexcel/2.0.2/css/jquery.jexcel.min.css" type="text/css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jstat/1.7.1/jstat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/numeric/1.2.6/numeric.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
+<div style="width: 600px; margin-right: auto; margin-left: auto;">
+<div id="my"></div>
+</div>
+
+<script>
+    var data = [
+    ['Cookie', 'Bowl1', 'Bowl2', 'Total'],
+    ['Oreo',30,20,'=SUM(B2:C2)',],
+    ['Chips Ahoy!',10,20,'=SUM(B3:C3)',],
+    [,'=sum(B2:B3)','=sum(C2:C3)','=sum(d2:d3)',],
+    [,,,,],
+    ['P(Bowl1)','=B4/D4',,,],
+    ['P(Bowl2)','=C4/D4',,,],
+    ['P(Oreo)','=D2/D4',,,],
+    ['P(ChipsAhoy)','=D3/D4',,,],
+    [,,,,],
+    ['P(Oreo | Bowl1)','=B2/B4',,,],
+    ['P(Oreo | Bowl2)','=C2/C4',,,],
+    [,,,,],
+    ['P(ChipsAhoy | Bowl1)','=B3/B4',,,],
+    ['P(chipsAhoy | Bowl2)','=C3/C4',,,],
+    [,,,,],
+    ['P(Bowl1 | Oreo)','=B2/D2',,,],
+    ['P(Bow2 | Oreo)','=C2/D2',,,],
+    ['P(Bow1 | ChipsAhoy)','=B3/D3',,,],
+    ['P(Bowl2 | ChipsAhoy)','=C3/D3',,,],
+    [,,,,]
+    ]
+
+    $('#my').jexcel({
+    data:data,
+    colWidths: [ 200, 80, 100, 100 ]
+    });
+
+    function AVG(v)
+    {
+        var sum = v.reduce(function(a, b) { return a + b; });
+        var avg = sum / v.length;
+
+        return avg;
+    }
+</script>
+</body>
+</html>

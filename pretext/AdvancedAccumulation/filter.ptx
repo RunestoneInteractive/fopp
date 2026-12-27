@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="filter" label="filter">
+  <title>Filter</title>
+
+  <p>
+    Now consider another common pattern: going through a list and keeping only
+    those items that meet certain criteria. This is called a filter.
+  </p>
+
+  <program interactive="activecode" language="python" label="ac21_3_1">
+    <code>
+def keep_evens(nums):
+    new_list = []
+    for num in nums:
+        if num % 2 == 0:
+            new_list.append(num)
+    return new_list
+
+print(keep_evens([3, 4, 6, 7, 0, 1]))
+</code>
+  </program>
+
+  <p>
+    Again, this pattern of computation is so common that Python offers a more
+    compact and general way to do it, the <c>filter</c> function. <c>filter</c>
+    takes two arguments, a function and a sequence. The function takes one item
+    and return True if the item should. It is automatically called for each item
+    in the sequence. You don't have to initialize an accumulator or iterate with
+    a for loop.
+  </p>
+
+  <program interactive="activecode" language="python" label="ac21_3_2">
+    <code>
+def keep_evens(nums):
+    new_seq = filter(lambda num: num % 2 == 0, nums)
+    return list(new_seq)
+
+print(keep_evens([3, 4, 6, 7, 0, 1]))
+</code>
+  </program>
+
+  <p>
+    <alert>Check Your Understanding</alert>
+  </p>
+
+  <!-- practice: T -->
+  <exercise label="ac21_3_3">
+    <statement>
+      <p>
+        <alert>1.</alert> Write code to assign to the variable
+        <c>filter_testing</c> all the elements in lst_check that have a "w" in
+        them using filter.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python" chatcodes="yes">
+      <code>
+lst_check = ['plums', 'watermelon', 'kiwi', 'strawberries', 'blueberries', 'peaches', 'apples', 'mangos', 'papaya']
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testOne(self):
+      self.assertEqual(filter_testing, ['watermelon', 'kiwi', 'strawberries'], "Testing that filter_testing has the correct values.")
+      self.assertNotIn('map(', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+      self.assertIn('filter(', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+      self.assertNotIn('sum(', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+      self.assertNotIn('zip(', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <!-- practice: T -->
+  <exercise label="ac21_3_4">
+    <statement>
+      <p>
+        <alert>2.</alert> Using filter, filter <c>lst</c> so that it only
+        contains words containing the letter "o". Assign to variable
+        <c>lst2</c>. Do not hardcode this.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python" chatcodes="yes">
+      <code>
+lst = ["witch", "halloween", "pumpkin", "cat", "candy", "wagon", "moon"]
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testTwo(self):
+      self.assertEqual(lst2, ['halloween', 'wagon', 'moon'], "Testing that lst is assigned to correct values.")
+      self.assertNotIn('map(', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+      self.assertIn('filter(', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+      self.assertNotIn('sum(', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+      self.assertNotIn('zip(', self.getEditorText(), "Testing your code (Don't worry about actual and expected values).")
+
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+</section>

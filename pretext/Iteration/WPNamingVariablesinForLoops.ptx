@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="WPNamingVariablesinForLoops" label="WPNamingVariablesinForLoops">
+  <title>👩‍💻 Naming Variables in For Loops</title>
+
+  <p>
+    We've mentioned before about carefully choosing your variable names. Though
+    the names you choose aren't meaningful to the program, they can be to you.
+    When we choose names for variables in for loops, the more understandable
+    they are to us, the easier it will be to use them. Here are some tips to
+    make your for loops more readable for yourself and anyone else who may read
+    your programs:
+  </p>
+
+  <p>
+    <ol>
+      <li>
+        <p>
+          Use singular nouns for the iterator variable, which is also called the
+          loop variable (things like "song", "book", "post", "letter", "word").
+        </p>
+      </li>
+      <li>
+        <p>
+          Use plural nouns for the sequence variable (things like "songs",
+          "books", "posts", "letters", "words").
+        </p>
+      </li>
+    </ol>
+  </p>
+
+  <p>
+    While these two tips won't always apply, they are general best practices
+    when it comes to choosing variable names. Below we have an example!
+  </p>
+
+  <program interactive="activecode" language="python" include="ac6_8_3" label="ac6_8_1">
+    <code>
+# x is a list defined elsewhere
+
+for y in x:
+    print(y)
+</code>
+  </program>
+
+  <p>
+    Since we can't see the contents of x right now - this might be the case if
+    we have a long program - then these names would make the program hard to
+    understand. Let's compare this to a program that does the same thing, but
+    uses better names.
+  </p>
+
+  <program interactive="activecode" language="python" include="ac6_8_3" label="ac6_8_2">
+    <code>
+# genres is a list defined elsewhere
+
+for genre in genres:
+    print(genre)
+</code>
+  </program>
+
+  <p>
+    Here what we expect is much more clear, even if we didn't see how genres was
+    initialized!
+  </p>
+
+  <p>
+    The code below was used to initialize x and genres so you're free to look at
+    it but you don't need to run it!
+  </p>
+
+  <program interactive="activecode" language="python" hidecode="yes" label="ac6_8_3" xml:id="ac6_8_3">
+    <code>
+x = ["jazz", "pop", "rock", "country", "punk", "folk", "hip-hop", "rap", "alternative"]
+genres = ["jazz", "pop", "rock", "country", "punk", "folk", "hip-hop", "rap", "alternative"]
+</code>
+  </program>
+</section>

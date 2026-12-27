@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sorting_instances" label="sorting_instances">
+  <title>Sorting Lists of Instances</title>
+
+  <introduction>
+    <p>
+      You previously learned
+      <xref ref="intro-SortingwithSortandSorted" text="custom">how to sort
+      lists</xref>. Sorting lists of instances of a class is fundamentally the
+      same as sorting lists of objects of any other type. There are two main
+      ways to sort lists of instances: (1) by providing a <c>key</c> function as
+      a parameter to <c>sorted()</c> (or <c>.sort()</c>) or by (2) defining a
+      "comparison operator" that determines how two instances should be compared
+      (specifically, given two instances, which one should come first). We will
+      describe both ways here.
+    </p>
+  </introduction>
+
+  <subsection xml:id="sorting_instances-approach-1-sorting-lists-of-instances-with-key">
+    <title>Approach 1: Sorting Lists of Instances with <c>key</c></title>
+
+    <p>
+      Previously, you have seen how to provide such a function as input when
+      sorting lists of other kinds of objects. For example, given a list of
+      strings, you can sort them in ascending order of their lengths by passing
+      <c>len</c> as the key parameter. Note that if you refer to a function by
+      name, you give the name of the function without parentheses after it,
+      because you want the function object itself. The sorted function will take
+      care of calling the function, passing the current item in the list. Thus,
+      in the example below, we write <c>key=len</c> and not <c>key=len()</c>.
+    </p>
+
+    <program interactive="activecode" language="python" label="sort_instances_1">
+      <code>
+L = ["Cherry", "Apple", "Blueberry"]
+
+print(sorted(L))
+print(sorted(L, key=len))
+#alternative form using lambda, if you find that easier to understand
+print(sorted(L, key= lambda x: len(x)))
+</code>
+    </program>
+
+    <p>
+      When each of the items in a list is an instance of a class, the function
+      you pass for the key parameter takes one instance as an input and returns
+      a number. The instances will be sorted by their returned numbers.
+    </p>
+
+    <program interactive="activecode" language="python" label="sort_instances_2">
+      <code>
+class Fruit():
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+L = [Fruit("Cherry", 10), Fruit("Apple", 5), Fruit("Blueberry", 20)]
+for f in sorted(L, key=lambda x: x.price):
+    print(f.name)
+</code>
+    </program>
+
+    <p>
+      Sometimes you will find it convenient to define a method for the class
+      that does some computation on the data in an instance. In this case, our
+      class is too simple to really illustrate that. But to simulate it, I've
+      defined a method <c>sort_priority</c> that just returns the price that's
+      stored in the instance. Now, that method, sort_priority takes one instance
+      as input and returns a number. So it is exactly the kind of function we
+      need to provide as the key parameter for sorted. Here it can get a little
+      confusing: to refer to that method, without actually invoking it, you can
+      refer to <c>Fruit.sort_priority</c>. This is analogous to the code above
+      that referred to <c>len</c> rather than invoking <c>len()</c>.
+    </p>
+
+    <program interactive="activecode" language="python" label="sort_instances_3">
+      <code>
+class Fruit():
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def sort_priority(self):
+        return self.price
+
+L = [Fruit("Cherry", 10), Fruit("Apple", 5), Fruit("Blueberry", 20)]
+print("-----sorted by price, referencing a class method-----")
+for f in sorted(L, key=Fruit.sort_priority):
+    print(f.name)
+
+print("---- one more way to do the same thing-----")
+for f in sorted(L, key=lambda x: x.sort_priority()):
+    print(f.name)
+</code>
+    </program>
+  </subsection>
+
+  <subsection xml:id="sorting_instances-approach-2-defining-sort-orders-with-comparison-operators">
+    <title>Approach 2: Defining Sort Orders with Comparison Operators</title>
+
+    <p>
+      Another approach to sorting lists of instances is to specify a "comparison
+      operator" for the class<mdash />a method that takes two instances as
+      arguments and "decides" which should come first. One advantage of this
+      approach is that you can call <c>sorted</c> on a list of instances
+      <term>without</term> specifying a value for <c>key</c> and it will sort in
+      the order you defined.
+    </p>
+
+    <p>
+      To do this, we can define a method named <c>__lt__</c> which stands for
+      "less than". Note that this method starts and ends with two underscores.
+      This signifies that it is a special method, just like <c>__init__</c> and
+      <c>__str__</c>. Our method, <c>__lt__</c>, takes two instances as
+      arguments: <c>self</c> and an argument for another instance. It returns
+      <c>True</c> if the <c>self</c> instance should come before the other
+      instance, and <c>False</c> otherwise. Normally, <c>__lt__</c> is called
+      when we try to use the less than operator (<c>&lt;</c>) on class
+      instances; Python translates the expression <c>a &lt; b</c> into
+      <c>a.__lt__(b)</c>. However, we can also use <c>__lt__</c> to decide which
+      of two instances should come first in a sorted list. For example, if we
+      wanted to sort instances of <c>Fruit</c> by prices by default, we could
+      define <c>__lt__</c> as follows:
+    </p>
+
+    <program interactive="activecode" language="python" label="sort_instances_4">
+      <code>
+class Fruit():
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def __lt__(self, other): # other is another instance of Fruit
+        return self.price &lt; other.price
+
+apple = Fruit("Apple", 10)
+cherry = Fruit("Cherry", 5)
+blueberry = Fruit("Blueberry", 20)
+L = [cherry, apple, blueberry]
+
+print("-----sorted using comparison operator (without key)-----")
+for f in sorted(L):
+    print(f.name)
+
+print(f'apple &lt; cherry: {apple &lt; cherry}') # Equivalent to apple.__lt__(cherry) ; False
+</code>
+    </program>
+
+    <p>
+      When we call <c>sorted(L)</c> without specifying a value for the
+      <c>key</c> parameter, it will sort the items in the list using the
+      <c>__lt__</c> method defined for the class of items. <c>sorted()</c> will
+      automatically call the <c>__lt__</c> method, passing in two instances from
+      the list. Calling <c>__lt__</c> when <c>self</c> is
+      <c>Fruit("Apple", 10)</c> and <c>other</c> is <c>Fruit("Cherry", 5)</c>
+      returns <c>False</c> (because the <c>price</c> of the apple is not less
+      than the price of the cherry) so this means <c>Cherry</c> should come
+      before <c>Apple</c> in the sorted list.
+    </p>
+
+    <p>
+      If we wanted to sort by names, we could define <c>__lt__</c> differently.
+      <em>Note that when we call ``&lt;`` on strings, it does an alphabetical
+      comparison; ``"Apple" &lt; "Cherry"`` is ``True``. We can take advantage
+      of this in our ``__lt__`` method</em>:
+    </p>
+
+    <program interactive="activecode" language="python" label="sort_instances_5">
+      <code>
+class Fruit():
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def __lt__(self, other): # other is another instance of Fruit
+        return self.name &lt; other.name # note we are comparing names
+
+apple = Fruit("Apple", 10)
+cherry = Fruit("Cherry", 5)
+blueberry = Fruit("Blueberry", 20)
+L = [cherry, apple, blueberry]
+
+print("-----sorted using comparison operator (without key)-----")
+for f in sorted(L):
+    print(f.name)
+
+print(f'apple &lt; cherry: {apple &lt; cherry}') # Equivalent to apple.__lt__(cherry) ; False
+</code>
+    </program>
+
+    <p>
+      Finally, note that if we pass in a function for the <c>key</c> parameter
+      when we call <c>sorted()</c> (approach 1), it will use that key function
+      instead of calling the <c>__lt__</c> method. You can try putting a print
+      statement inside the <c>__lt__</c> method to see this for yourself: __lt__
+      will not be called when you provide a key function but it will be called
+      when you don't provide a key function.
+    </p>
+  </subsection>
+</section>

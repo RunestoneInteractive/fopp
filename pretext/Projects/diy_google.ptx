@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="diy_google" label="diy_google">
+  <title>🤔 Build your own Google</title>
+
+  <introduction>
+    <p>
+      How does the Google search engine work? That is the big question we are
+      going to investigate in this project. Of course only a few people know
+      exactly how the search engine works today because that is a closely
+      guarded secret, but we can make our own simple version. The original
+      <url href="https://en.wikipedia.org/wiki/PageRank" visual="en.wikipedia.org/wiki/PageRank">PageRank
+      algorithm</url> Is interesting to read about and is widely considered to
+      be an algorithm that has truly changed the world.
+    </p>
+
+    <p>
+      Before we can understand how to to make our own search engine, we need to
+      understand a bit about the data it has to work with. That is the source
+      for the web pages, written in a language called HyperText Markup Language
+      or HTML. HTML is a plain text programming language that lets you create
+      documents, these documents are displayed (or rendered) by a web browser.
+      Without the browser HTML pages are not so easy to read.
+    </p>
+
+    <p>
+      If you think about common things that you do with a word processor to
+      format a document that is a good starting point for us to learn about
+      HTML. The things you commonly do with a word processor include:
+    </p>
+
+    <p>
+      <ul>
+        <li>
+          <p>
+            Create headings and subheadings
+          </p>
+        </li>
+        <li>
+          <p>
+            Create bullet lists of things
+          </p>
+        </li>
+        <li>
+          <p>
+            Create numbered lists of things
+          </p>
+        </li>
+        <li>
+          <p>
+            Format text
+          </p>
+        </li>
+        <li>
+          <p>
+            Add page or line breaks
+          </p>
+        </li>
+        <li>
+          <p>
+            Insert images, graphs, and videos
+          </p>
+        </li>
+        <li>
+          <p>
+            Create tables of data
+          </p>
+        </li>
+      </ul>
+    </p>
+
+    <p>
+      Whereas your word processor does all of this formatting in a What you See
+      is What you get (WYSIWYG) way, HTML as its name implies is a markup
+      language. So what you will ultimately see is described by a set of
+      <term>tags</term>. Lets look at some examples of the tasks we described
+      above an the tags we would use to create them.
+    </p>
+
+    <tabular>
+      <row>
+        <cell>Task</cell>
+        <cell>Tag(s)</cell>
+        <cell />
+        <cell />
+        <cell />
+      </row>
+      <row>
+        <cell>create headings</cell>
+        <cell>h1</cell>
+        <cell>h2</cell>
+        <cell>... h6</cell>
+        <cell>p</cell>
+      </row>
+      <row>
+        <cell>create bullet lists</cell>
+        <cell>ul</cell>
+        <cell>li</cell>
+        <cell />
+        <cell />
+      </row>
+      <row>
+        <cell>create numbered lists</cell>
+        <cell>ol</cell>
+        <cell>li</cell>
+        <cell />
+        <cell />
+      </row>
+      <row>
+        <cell>insert images</cell>
+        <cell>img</cell>
+        <cell />
+        <cell />
+        <cell />
+      </row>
+      <row>
+        <cell>create tables</cell>
+        <cell>table</cell>
+        <cell>tr</cell>
+        <cell>td</cell>
+        <cell />
+      </row>
+    </tabular>
+
+    <p>
+      Now lets put those tags to use to create a simple web page.
+    </p>
+
+    <program interactive="activecode" language="html" codelens="no" label="act_html_page">
+      <code>
+&lt;h1&gt;Hello World&lt;/h1&gt;
+
+&lt;p&gt;This is a paragraph of text about the top three things I like most about &lt;strong&gt;Python&lt;/strong&gt;.
+&lt;ol&gt;
+   &lt;li&gt;It is easy to read&lt;/li&gt;
+   &lt;li&gt;It is open source&lt;/li&gt;
+   &lt;li&gt;It has many modules to do cool things&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/p&gt;
+</code>
+    </program>
+
+    <p>
+      If you click on the Save and Run button The HTML description of the page
+      will be rendered right next to it as output. Feel free to experiment and
+      make some changes to the html. For example change the ol tag to a ul tag
+      to make our list unnumbered, or add your own list.
+    </p>
+
+    <p>
+      The thing that gives HTML superpowers is the simple <c>a</c> tag. This tag
+      allows us to add links that take us from one document to another. Copy and
+      paste this tag to the bottom of the source code above and then re-run it.
+      <c>&lt;a href="external/static/home.html"&gt;Home&lt;/a&gt;</c> You will
+      notice that the word Home has now become a link. You can even click on it
+      in the little mini-browser window and it will take you to a new page.
+    </p>
+
+    <p>
+      Of course modern web pages get much more complex than our simple example,
+      but it does a good job of illustrating the basics. Modern web pages are
+      built on a three legged stool of:
+    </p>
+
+    <p>
+      <ul>
+        <li>
+          <p>
+            HTML
+          </p>
+        </li>
+        <li>
+          <p>
+            Cascading Style Sheets (CSS)
+          </p>
+        </li>
+        <li>
+          <p>
+            Javascript
+          </p>
+        </li>
+      </ul>
+    </p>
+
+    <p>
+      For purposes of a simple search engine we can ignore CSS and Javascript as
+      we don't care how the page looks or functions and focus simply on the
+      content of the page.
+    </p>
+  </introduction>
+
+  <subsection xml:id="diy_google-bare-essentials-of-a-web-spider">
+    <title>Bare Essentials of a Web Spider</title>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Read (or visit) a web page
+          </p>
+        </li>
+        <li>
+          <p>
+            Strip away all of the formatting tags
+          </p>
+        </li>
+        <li>
+          <p>
+            Associate the words in this page with the URL <ndash /> Sounds like
+            a great job for dicttionaries. We will call this the
+            <term>index</term>
+          </p>
+        </li>
+        <li>
+          <p>
+            Find all of the links on the page
+          </p>
+        </li>
+        <li>
+          <p>
+            Add any <term>new</term> URLs to a list of pages to visit in the
+            future.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </subsection>
+
+  <subsection xml:id="diy_google-bare-essentials-of-a-search-engine">
+    <title>Bare Essentials of a Search Engine</title>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Wait for a user to enter some words to look for
+          </p>
+        </li>
+        <li>
+          <p>
+            Using the index created by the spider find all of the URL's
+            containing that have all of the words in the query.
+          </p>
+        </li>
+        <li>
+          <p>
+            Present the user with a list of URLs (web pages) that satisfy the
+            query.
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      Sounds easy right!? Like many great ideas it is pretty simple at its core,
+      but of course doing this for all 130 trillion web pages!
+    </p>
+  </subsection>
+
+  <subsection xml:id="diy_google-part-i">
+    <title>Part I</title>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Identify and save all of the links in the page to a list
+          </p>
+        </li>
+        <li>
+          <p>
+            Remove all tags from the page text a. This could be done by reading
+            a character at a time and recognizing the beginning of a tag by the
+            &lt; and the end by the &gt; throwing away all of the &lt;, &gt; and
+            text in between. b. This could also be done as a regex search /
+            replace
+          </p>
+        </li>
+        <li>
+          <p>
+            Split the page into individual words and add an entry to the
+            dictionary for each word on the page
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <datafile label="home-html" filename="home.html" rows="25" editable="yes">
+      <pre>
+&lt;html&gt;
+
+&lt;body&gt;
+    &lt;h1&gt;Hello Spider&lt;/h1&gt;
+
+    &lt;blockquote&gt;
+            Will you walk into my parlour, said a Spider to a Fly;
+            'Tis the prettiest little parlour that ever you did spy.
+            The way into my parlour is up a winding stair,
+            And I have many pretty things to shew when you get there.
+            Oh, no, no! said the little Fly; to ask me is in vain:
+            For who goes up that winding stair shall ne'er come down again.
+    &lt;/blockquote&gt;
+
+    &lt;p&gt;This page contains two nursery rhymes
+        &lt;ol&gt;
+            &lt;li&gt;Hickory dickory Dock&lt;/li&gt;
+            &lt;li&gt;Humpty Dumpty&lt;/li&gt;
+        &lt;/ol&gt;
+
+    &lt;/p&gt;
+
+
+    &lt;h2&gt;Hickory Dickory Dock&lt;/h2&gt;
+        &lt;p&gt;Hickory Dickory Dock&lt;br /&gt;
+        The mouse ran up the clock&lt;br /&gt;
+        The clock struck one&lt;br /&gt;
+        The mouse ran down&lt;br /&gt;
+        Hickory Dickory Dock&lt;/p&gt;
+        &lt;p&gt;Hickory Dickory Dock&lt;br /&gt;
+        The mouse ran up the clock&lt;br /&gt;
+        The clock struck two&lt;br /&gt;
+        The mouse went "boo!"&lt;br /&gt;
+        Hickroy Dickory Dock&lt;/p&gt;
+
+
+    &lt;h2&gt;Humpty Dumpty&lt;/h2&gt;
+
+        &lt;p&gt;Humpty Dumpty sat on a wall,&lt;br /&gt;
+        Humpty Dumpty had a great fall.&lt;br /&gt;
+        All the King's horses and all the King's men,&lt;br /&gt;
+        Couldn't put Humpty together again.&lt;/p&gt;
+
+    &lt;p&gt;This is the first page and is the &lt;strong&gt;cleanest&lt;/strong&gt; page to work with.
+    When you have finished this page you can go on to the &lt;a href="holmes1.html"&gt;next page&lt;/a&gt;
+    Or you can read some history &lt;a href="python.html"&gt;about python&lt;/a&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+    </datafile>
+
+    <program interactive="activecode" language="python" codelens="no" label="act_google_p1">
+      <code>
+</code>
+    </program>
+  </subsection>
+
+  <subsection xml:id="diy_google-part-ii">
+    <title>Part II</title>
+
+    <p>
+      Next we will introduce you to a powerful Python package called
+      <c>requests</c>. The requests package makes it easy for you to read the
+      contents of a web page <ndash /> just like you read the file above
+      <ndash /> but it allows you to get the page directly from the web server.
+    </p>
+
+    <program interactive="activecode" language="python" label="act_google_req">
+      <code>
+import requests
+
+res = requests.get("external/static/home.html")
+
+page_text = res.text
+# Now the whole page is just one big string!
+
+print(page_text)
+</code>
+    </program>
+
+    <p>
+      Now the main takeaway from this is that the page is just a big string, AND
+      pay careful attention to the fact that the URL is also just a string.
+    </p>
+
+    <p>
+      In this part, you are going to start with the URL for the home page and
+      repeat all of the steps. But in addition to those steps you will find that
+      there are five additional pages you can get to. We have tried to keep your
+      spider inside a small "walled garden" so your spider doesn't attempt to
+      reach all 130 trillion pages.
+    </p>
+
+    <p>
+      When you complete your "spidering" of these six pages you can then write
+      teh code to do a search engine as described above.
+    </p>
+
+    <program interactive="activecode" language="python" codelens="no" label="act_google_p2">
+      <code>
+</code>
+    </program>
+  </subsection>
+
+  <subsection xml:id="diy_google-some-challenge-problems">
+    <title>Some Challenge Problems</title>
+
+    <p>
+      <ul>
+        <li>
+          <p>
+            How can you test your search engine?
+          </p>
+        </li>
+        <li>
+          <p>
+            Research and try to implement the original page rank algorithm
+          </p>
+        </li>
+      </ul>
+    </p>
+  </subsection>
+</section>

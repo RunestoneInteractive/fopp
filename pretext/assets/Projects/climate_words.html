@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Word counts in tweets</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
+<script src="../static/excel-formula.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jexcel/2.0.2/js/jquery.jexcel.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jexcel/2.0.2/css/jquery.jexcel.min.css" type="text/css" />
+</head>
+<body>
+<div style="width: 600px; margin-right: auto; margin-left: auto;">
+<div id="climate_words"></div>
+</div>
+
+<script>
+    var data = [
+        ['Word','Y','N','Total',,],
+        ['climate',1981,350,2331,,],
+        ['change',1831,303,2134,,],
+        ['global',1546,898,2444,,],
+        ['Warming',1398,868,2266,,],
+        ['rt',514,228,742,,],
+        ['link',499,32,531,,],
+        ['new',169,39,208,,],
+        ['news',149,21,170,,],
+        ['green',129,14,143,,],
+        ['report',112,21,133,,],
+        ['snow',84,124,208,,],
+        ['tcot',69,121,190,,],
+        ['al',15,88,103,,],
+        ['gore',14,83,97,,],
+        ['dc',79,76,155,,],
+        [,8589,3266,11855,,],
+        [,,,,,]
+    ];
+    $('#climate_words').jexcel({
+    data:data,
+    colWidths: [ 200, 80, 100, 100 ]
+    });
+
+</script>
+</body>
+</html>

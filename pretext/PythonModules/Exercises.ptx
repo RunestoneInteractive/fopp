@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="PythonModules-Exercises" label="PythonModules-Exercises">
+  <title>Exercises</title>
+
+  <exercise label="ac13_5_1">
+    <statement>
+      <p>
+        Use a <c>for</c> statement to print 10 random numbers.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer_ac13_5_1">
+        <code>
+import random
+
+howmany = 10
+for counter in range(howmany):
+    arandom = random.random()
+    print(arandom)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise label="ac13_5_2">
+    <statement>
+      <p>
+        Repeat the above exercise but this time print 10 random numbers between
+        25 and 35.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+  </exercise>
+</exercises>

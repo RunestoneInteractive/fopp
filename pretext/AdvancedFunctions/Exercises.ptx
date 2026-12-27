@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="AdvancedFunctions-Exercises" label="AdvancedFunctions-Exercises">
+  <title>Exercises</title>
+
+  <exercise xml:id="q16_4_1" label="actex16_4_1">
+    <statement>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Fill in the parameter list for g so that the invocations of g
+              yield the return values specified
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+def g():
+    return 2*x + y + z
+print(g(3))       # should output 10
+print(g(3, 2))    # should output 8
+print(g(3, 2, 1)) #should output 9
+</code>
+    </program>
+  </exercise>
+
+  <exercise xml:id="q16_4_2" label="actex16_4_2">
+    <statement>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Define a function called <c>nums</c> that has three parameters.
+              The first parameter, an integer, should be required. A second
+              parameter named <c>mult_int</c> should be optional with a default
+              value of 5. The final parameter, <c>switch</c>, should also be
+              optional with a default value of False. The function should
+              multiply the two integers together, and if switch is True, should
+              change the sign of the product before returning it.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+def nums():
+    pass #remove this once you start writing the function
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertEqual(nums(5), 25, "Testing the function nums on input 5.")
+        self.assertEqual(nums(2, mult_int = 4), 8, "Testing the function nums on inputs 2, mult_int = 4.")
+        self.assertEqual(nums(3, switch = True), -15, "Testing the function nums on inputs 3, switch = True.")
+        self.assertEqual(nums(4, mult_int = 3, switch = True), -12, "Testing the function nums on inputs 4, mult_int = 3, switch = True.")
+        self.assertEqual(nums(0, switch = True), 0, "Testing the function nums on inputs 0, switch = True.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise xml:id="q16_4_3" label="actex16_4_3">
+    <statement>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Write a function called <c>together</c> that takes three
+              parameters, the first is a required parameter that is a number
+              (integer or float), the second is a required parameter that is a
+              string, and the third is an optional parameter whose default is "
+              ". What is returned is the first parameter, concatenated with the
+              second, using the third.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertEqual(together(12, 'cats'), '12 cats', "Testing that together returns the correct string on input (12, 'cats')")
+        self.assertEqual(together(17.3, 'birthday cakes'), '17.3 birthday cakes', "Testing that together returns the correct string on input (17.3, 'birthday cakes')")
+        self.assertEqual(together(3, 'dogs', ': '), '3: dogs', "Testing that together returns the correct string on input (3, 'dogs', ': ')")
+        self.assertEqual(together(493.3, 'beans', ' lima '), '493.3 lima beans', "Testing that together returns the correct string on input (493.3, 'beans', 'lima')")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+</exercises>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="SplitandJoin" label="SplitandJoin">
+  <title>Splitting and Joining Strings</title>
+
+  <p>
+    Two of the most useful methods on strings involve lists of strings. The
+    <c>split</c> method breaks a string into a list of words. By default, any
+    number of whitespace characters is considered a word boundary.
+  </p>
+
+  <image source="Sequences/Figures/split_default.gif" width="69%">
+    <shortdescription>shows the phrase "leaders and best" being split on spaces</shortdescription>
+  </image>
+
+  <program interactive="activecode" language="python" label="ac5_9_1">
+    <code>
+song = "The rain in Spain..."
+wds = song.split()
+print(wds)
+</code>
+  </program>
+
+  <p>
+    An optional argument called a <term>delimiter</term> can be used to specify
+    which characters to use as word boundaries.
+  </p>
+
+  <image source="Sequences/Figures/split_on_e.jpeg" width="100%">
+    <shortdescription>shows example of splitting "leaders and best" on "e"</shortdescription>
+  </image>
+
+  <p>
+    The following example uses the string <c>ai</c> as the delimiter:
+  </p>
+
+  <program interactive="activecode" language="python" label="ac5_9_2">
+    <code>
+song = "The rain in Spain..."
+wds = song.split('ai')
+print(wds)
+</code>
+  </program>
+
+  <p>
+    Notice that the delimiter doesn't appear in the result.
+  </p>
+
+  <p>
+    The inverse of the <c>split</c> method is <c>join</c>. You choose a desired
+    <term>separator</term> string, (often called the <em>glue</em>) and join the
+    list with the glue between each of the elements.
+  </p>
+
+  <image source="Sequences/Figures/join.gif" width="69%">
+    <shortdescription>shows process of a "/" separating the words "leaders", "and", "best"</shortdescription>
+  </image>
+
+  <program interactive="activecode" language="python" label="ac5_9_3">
+    <code>
+wds = ["red", "blue", "green"]
+glue = ';'
+s = glue.join(wds)
+print(s)
+print(wds)
+
+print("***".join(wds))
+print("".join(wds))
+</code>
+  </program>
+
+  <p>
+    The list that you glue together (<c>wds</c> in this example) is not
+    modified. Also, you can use empty glue or multi-character strings as glue.
+  </p>
+
+  <p>
+    <alert>Check your understanding</alert>
+  </p>
+
+  <!-- practice: T -->
+  <exercise label="ac5_9_4">
+    <statement>
+      <p>
+        Create a new list of the 6th through 13th elements of <c>lst</c> (eight
+        items in all) and assign it to the variable <c>output</c>.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+lst = ["swimming", 2, "water bottle", 44, "lollipop", "shine", "marsh", "winter", "donkey", "rain", ["Rio", "Beijing", "London"], [1,2,3], "gold", "bronze", "silver", "mathematician", "scientist", "actor", "actress", "win", "cell phone", "leg", "running", "horse", "socket", "plug", ["Phelps", "le Clos", "Lochte"], "drink", 22, "happyfeet", "penguins"]
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testFour(self):
+      self.assertEqual(output, lst[5:13], "Testing that output value is assigned to correct value.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <!-- practice: T -->
+  <exercise label="ac5_9_5">
+    <statement>
+      <p>
+        Create a variable <c>output</c> and assign to it a list whose elements
+        are the words in the string <c>str1</c>.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+str1 = "OH THE PLACES YOU'LL GO"
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testSix(self):
+      self.assertEqual(output, ["OH", "THE", "PLACES", "YOU'LL", "GO"], "Testing that output value is assigned to correct value.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+</section>

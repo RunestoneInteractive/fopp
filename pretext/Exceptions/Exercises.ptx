@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="Exceptions-Exercises" label="Exceptions-Exercises">
+  <title>Exercises</title>
+
+  <exercise label="assess_ac23_5_1">
+    <!-- practice: T; topics: Exceptions/intro-exceptions -->
+    <statement>
+      <p>
+        Below, we have provided buggy code. Add a try/except clause so the code
+        runs without errors. If a blog post didn't get any likes, a 'Likes' key
+        should be added to that dictionary with a value of 0.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+blog_posts = [{'Photos': 3, 'Likes': 21, 'Comments': 2}, {'Likes': 13, 'Comments': 2, 'Shares': 1}, {'Photos': 5, 'Likes': 33, 'Comments': 8, 'Shares': 3}, {'Comments': 4, 'Shares': 2}, {'Photos': 8, 'Comments': 1, 'Shares': 1}, {'Photos': 3, 'Likes': 19, 'Comments': 3}]
+
+total_likes = 0
+
+for post in blog_posts:
+    total_likes = total_likes + post['Likes']
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+    def testA(self):
+        self.assertEqual(total_likes, 86, "Testing that total_likes has the correct value.")
+    def testB(self):
+         accum = 0
+         for d in blog_posts:
+             if 'Likes' in d:
+                 accum +=1
+         self.assertEqual(accum, 6, "Testing that blog_post dictionaries all have a 'Likes' key.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="assess_ac23_5_2">
+    <!-- practice: T; topics: Exceptions/intro-exceptions -->
+    <statement>
+      <p>
+        The code below assigns the 5th letter of each word in <c>food</c> to the
+        new list <c>fifth</c>. However, the code currently produces errors.
+        Insert a try/except clause that will allow the code to run and produce
+        of list of the 5th letter in each word. If the word is not long enough,
+        it should not print anything out. Note: The <c>pass</c> statement is a
+        null operation; nothing will happen when it executes.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+food = ["chocolate", "chicken", "corn", "sandwich", "soup", "potatoes", "beef", "lox", "lemonade"]
+fifth = []
+
+for x in food:
+    fifth.append(x[4])
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+    def testOneA(self):
+        self.assertEqual(fifth, ['o', 'k', 'w', 't', 'n'], "Testing that fifth is assigned to correct values.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+</exercises>

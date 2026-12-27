@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="input_compute_output" label="input_compute_output">
+  <title>🤔 Input Compute Output</title>
+
+  <introduction>
+    <p>
+      In this lesson we will use Python to do some calculations for us to solve
+      some problems. There are two important problem solving strategies that we
+      will employ to help us along the way that you will find useful in many
+      situations.
+    </p>
+
+    <p>
+      <ul>
+        <li>
+          <p>
+            Making and documenting some simplifying assumptions
+          </p>
+        </li>
+        <li>
+          <p>
+            Solving a problem by Generalizing from a simpler version of the same
+            problem
+          </p>
+        </li>
+      </ul>
+    </p>
+
+    <p>
+      This lesson is also a good example of a common computational pattern
+      called input compute output. That is, we will ask the user to give us some
+      input. We use the input in making our computation, and then displaying the
+      results for everyone to see.
+    </p>
+
+    <p>
+      Here is an example of that pattern.
+    </p>
+
+    <program interactive="activecode" language="python" label="act_ico_1">
+      <code>
+years = input("Enter a number of years and I'll tell you how many minutes that is ")
+years = int(years)
+days = years * 365
+hours = days * 24
+minutes = hours * 60
+print(years, "years is ", minutes, "minutes")
+</code>
+    </program>
+
+    <p>
+      <alert>You Try</alert>
+    </p>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Change the problem above to print the number of seconds
+          </p>
+        </li>
+        <li>
+          <p>
+            Change the problem above to go the other direction, given a number
+            of seconds how many years?
+          </p>
+        </li>
+        <li>
+          <p>
+            Enance part 2 so that you print the number of years, months, days
+            and minutes
+          </p>
+        </li>
+      </ol>
+    </p>
+  </introduction>
+
+  <subsection xml:id="input_compute_output-how-many-trees">
+    <title>How Many Trees?</title>
+
+    <p>
+      Here is a question that a friend of mine likes to use as an interview
+      question. "How many trees are in the state of Washington?" This may seem
+      like an impossible question to answer, has anyone ever gone out and
+      counted them all? Of course not! But getting an exact answer is not the
+      point of the problem solving exercise. With a question like this a good
+      followup might be to ask with what degree of accuracy would like to know
+      the answer? Just getting in the ballpark is pefectly fine for a question
+      like this. To actually compute an answer will require that you make some
+      assumptions and guesses or estimations as you come up with an answer.
+      Hint, you might start by looking at a satellite view of the state. You can
+      also take a look at this
+      <url href="https://what-if.xkcd.com/63/" visual="what-if.xkcd.com/63">fun
+      post</url> by XKCD's Randal Monroe in which he uses this same kind of
+      problem solving technique to answer the question "If all digital data were
+      stored on punch cards, how big would Google's data warehouse be?"
+    </p>
+
+    <exercise label="act_ico_2">
+      <statement>
+        <p>
+          How many trees are in the state of Washington?
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python">
+        <code>
+</code>
+      </program>
+    </exercise>
+
+    <p>
+      When you have completed your answer be prepared to share it with the rest
+      of the class along with your assumptions and guesses. It should be
+      interesting to see the range of answers you and your classmates come up
+      with.
+    </p>
+  </subsection>
+
+  <subsection xml:id="input_compute_output-how-many-handshakes">
+    <title>How Many Handshakes?</title>
+
+    <p>
+      How many handshakes would it take for everyone in your class to shake
+      hands with everyone else? You should not shake hands with the any person
+      twice and you don't shake your own hand.
+    </p>
+
+    <p>
+      The secret to solving this problem is to start small. What if the class
+      was only two people? What if the class was only three people? How about
+      four? five? Start writing down the results for these small numbers and see
+      if you can figure out the pattern. Once you see the pattern write a
+      program where you ask the user for a number of people and then you compute
+      the number of handshakes and print that number. Try it out for the
+      populations of your entire college, how about a city nearby?
+    </p>
+
+    <exercise label="act_ico_3">
+      <statement>
+        <p>
+          How many handshakes for all the people in your class?
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python">
+        <code>
+</code>
+      </program>
+    </exercise>
+
+    <p>
+      <url href="https://what-if.xkcd.com/63/" />
+    </p>
+
+    <p>
+      <alert>Post Project Questions</alert>
+    </p>
+
+    <query label="LearningZone_2">
+      <statement>
+        <p>
+          During this project I was primarily in my...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Comfort Zone
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Learning Zone
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Panic Zone
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="Time_2">
+      <statement>
+        <p>
+          Completing this project took...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Very little time
+          </p>
+        </choice>
+        <choice>
+          <p>
+            A reasonable amount of time
+          </p>
+        </choice>
+        <choice>
+          <p>
+            More time than is reasonable
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="TaskValue_2">
+      <statement>
+        <p>
+          Based on my own interests and needs, the things taught in this
+          project...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Don't seem worth learning
+          </p>
+        </choice>
+        <choice>
+          <p>
+            May be worth learning
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Are definitely worth learning
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="Expectancy_2">
+      <statement>
+        <p>
+          For me to master the things taught in this project feels...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Definitely within reach
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Within reach if I try my hardest
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Out of reach no matter how hard I try
+          </p>
+        </choice>
+      </choices>
+    </query>
+  </subsection>
+</section>

@@ -1,0 +1,829 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="kiva_statistics" label="kiva_statistics">
+  <title>🤔 Computing Statistics with Kiva Data</title>
+
+  <introduction>
+    <p>
+      <url href="http://kiva.org" visual="kiva.org">Kiva</url> is an
+      international nonprofit, founded in 2005 and based in San Francisco, with
+      a mission to connect people through lending to alleviate poverty. We
+      celebrate and support people looking to create a better future for
+      themselves, their families and their communities. By lending as little as
+      $25 on Kiva, anyone can help a borrower start or grow a business, go to
+      school, access clean energy or realize their potential. For some, it's a
+      matter of survival, for others it's the fuel for a life-long ambition. The
+      following table contains some data that we will use to practice on some
+      basic descriptive statistics that are commonly used in data science.
+    </p>
+
+    <table>
+      <title>Kiva Lending Data</title>
+
+      <tabular>
+        <row header="yes">
+          <cell>id</cell>
+          <cell>loan_amount</cell>
+          <cell>country_name</cell>
+          <cell>status</cell>
+          <cell>time_to_raise</cell>
+          <cell>num_lenders_total</cell>
+        </row>
+        <row>
+          <cell>212763</cell>
+          <cell>1250.0</cell>
+          <cell>Azerbaijan</cell>
+          <cell>funded</cell>
+          <cell>193075.0</cell>
+          <cell>38</cell>
+        </row>
+        <row>
+          <cell>76281</cell>
+          <cell>500.0</cell>
+          <cell>El Salvador</cell>
+          <cell>funded</cell>
+          <cell>1157108.0</cell>
+          <cell>18</cell>
+        </row>
+        <row>
+          <cell>444097</cell>
+          <cell>1450.0</cell>
+          <cell>Bolivia</cell>
+          <cell>funded</cell>
+          <cell>1552939.0</cell>
+          <cell>51</cell>
+        </row>
+        <row>
+          <cell>402224</cell>
+          <cell>200.0</cell>
+          <cell>Paraguay</cell>
+          <cell>funded</cell>
+          <cell>244945.0</cell>
+          <cell>3</cell>
+        </row>
+        <row>
+          <cell>634949</cell>
+          <cell>700.0</cell>
+          <cell>El Salvador</cell>
+          <cell>funded</cell>
+          <cell>238797.0</cell>
+          <cell>21</cell>
+        </row>
+        <row>
+          <cell>1383386</cell>
+          <cell>100.0</cell>
+          <cell>Philippines</cell>
+          <cell>funded</cell>
+          <cell>1248909.0</cell>
+          <cell>1</cell>
+        </row>
+        <row>
+          <cell>351</cell>
+          <cell>250.0</cell>
+          <cell>Philippines</cell>
+          <cell>funded</cell>
+          <cell>773599.0</cell>
+          <cell>10</cell>
+        </row>
+        <row>
+          <cell>35651</cell>
+          <cell>225.0</cell>
+          <cell>Nicaragua</cell>
+          <cell>funded</cell>
+          <cell>116181.0</cell>
+          <cell>8</cell>
+        </row>
+        <row>
+          <cell>784253</cell>
+          <cell>1200.0</cell>
+          <cell>Guatemala</cell>
+          <cell>funded</cell>
+          <cell>2288095.0</cell>
+          <cell>42</cell>
+        </row>
+        <row>
+          <cell>1328839</cell>
+          <cell>150.0</cell>
+          <cell>Philippines</cell>
+          <cell>funded</cell>
+          <cell>51668.0</cell>
+          <cell>1</cell>
+        </row>
+        <row>
+          <cell>1094905</cell>
+          <cell>600.0</cell>
+          <cell>Paraguay</cell>
+          <cell>funded</cell>
+          <cell>26717.0</cell>
+          <cell>18</cell>
+        </row>
+        <row>
+          <cell>336986</cell>
+          <cell>300.0</cell>
+          <cell>Philippines</cell>
+          <cell>funded</cell>
+          <cell>48030.0</cell>
+          <cell>6</cell>
+        </row>
+        <row>
+          <cell>163170</cell>
+          <cell>700.0</cell>
+          <cell>Bolivia</cell>
+          <cell>funded</cell>
+          <cell>24078.0</cell>
+          <cell>28</cell>
+        </row>
+        <row>
+          <cell>1323915</cell>
+          <cell>125.0</cell>
+          <cell>Philippines</cell>
+          <cell>funded</cell>
+          <cell>71117.0</cell>
+          <cell>5</cell>
+        </row>
+        <row>
+          <cell>528261</cell>
+          <cell>650.0</cell>
+          <cell>Philippines</cell>
+          <cell>funded</cell>
+          <cell>580401.0</cell>
+          <cell>16</cell>
+        </row>
+        <row>
+          <cell>495978</cell>
+          <cell>175.0</cell>
+          <cell>Madagascar</cell>
+          <cell>funded</cell>
+          <cell>800427.0</cell>
+          <cell>7</cell>
+        </row>
+        <row>
+          <cell>1251510</cell>
+          <cell>1800.0</cell>
+          <cell>Georgia</cell>
+          <cell>funded</cell>
+          <cell>1156218.0</cell>
+          <cell>54</cell>
+        </row>
+        <row>
+          <cell>642684</cell>
+          <cell>1525.0</cell>
+          <cell>Uganda</cell>
+          <cell>funded</cell>
+          <cell>1166045.0</cell>
+          <cell>1</cell>
+        </row>
+        <row>
+          <cell>974324</cell>
+          <cell>575.0</cell>
+          <cell>Kenya</cell>
+          <cell>funded</cell>
+          <cell>2924705.0</cell>
+          <cell>18</cell>
+        </row>
+        <row>
+          <cell>7487</cell>
+          <cell>700.0</cell>
+          <cell>Tajikistan</cell>
+          <cell>funded</cell>
+          <cell>470622.0</cell>
+          <cell>22</cell>
+        </row>
+        <row>
+          <cell>957</cell>
+          <cell>1450.0</cell>
+          <cell>Jordan</cell>
+          <cell>funded</cell>
+          <cell>3046687.0</cell>
+          <cell>36</cell>
+        </row>
+        <row>
+          <cell>647494</cell>
+          <cell>400.0</cell>
+          <cell>Kenya</cell>
+          <cell>funded</cell>
+          <cell>260044.0</cell>
+          <cell>12</cell>
+        </row>
+        <row>
+          <cell>706941</cell>
+          <cell>200.0</cell>
+          <cell>Philippines</cell>
+          <cell>funded</cell>
+          <cell>445938.0</cell>
+          <cell>8</cell>
+        </row>
+        <row>
+          <cell>889708</cell>
+          <cell>1000.0</cell>
+          <cell>Ecuador</cell>
+          <cell>funded</cell>
+          <cell>201408.0</cell>
+          <cell>24</cell>
+        </row>
+        <row>
+          <cell>882568</cell>
+          <cell>350.0</cell>
+          <cell>Kenya</cell>
+          <cell>funded</cell>
+          <cell>2370450.0</cell>
+          <cell>8</cell>
+        </row>
+      </tabular>
+    </table>
+
+    <p>
+      There are some great (more advanced) tools in Python for working with
+      massive tables of data. In fact this table is a random sample of a data
+      set from Kiva that contains 1.4 million rows! We will move on to more and
+      bigger data sets in time, but for now we need a simple way to work with
+      this sample. To do that we will represent each column of the table as its
+      own list.
+    </p>
+
+    <p>
+      To keep your coding easier and cleaner we will show you these lists here,
+      but they will be automatically included for you in later activecodes. You
+      can just use the list by name and it will be fine.
+    </p>
+
+    <program interactive="activecode" language="python" label="act_kiva_1" xml:id="act_kiva_1">
+      <code>
+loan_amount = [1250.0, 500.0, 1450.0, 200.0, 700.0, 100.0, 250.0, 225.0, 1200.0, 150.0, 600.0, 300.0, 700.0, 125.0, 650.0, 175.0, 1800.0, 1525.0, 575.0, 700.0, 1450.0, 400.0, 200.0, 1000.0, 350.0]
+
+country_name = ['Azerbaijan', 'El Salvador', 'Bolivia', 'Paraguay', 'El Salvador', 'Philippines', 'Philippines', 'Nicaragua', 'Guatemala', 'Philippines', 'Paraguay', 'Philippines', 'Bolivia', 'Philippines', 'Philippines', 'Madagascar', 'Georgia', 'Uganda', 'Kenya', 'Tajikistan', 'Jordan', 'Kenya', 'Philippines', 'Ecuador', 'Kenya']
+
+time_to_raise = [193075.0, 1157108.0, 1552939.0, 244945.0, 238797.0, 1248909.0, 773599.0, 116181.0, 2288095.0, 51668.0, 26717.0, 48030.0, 1839190.0, 71117.0, 580401.0, 800427.0, 1156218.0, 1166045.0, 2924705.0, 470622.0, 24078.0, 260044.0, 445938.0, 201408.0, 2370450.0]
+
+num_lenders_total = [38, 18, 51, 3, 21, 1, 10, 8, 42, 1, 18, 6, 28, 5, 16, 7, 54, 1, 18, 22, 36, 12, 8, 24, 8]
+</code>
+    </program>
+  </introduction>
+
+  <subsection xml:id="kiva_statistics-level-1-questions">
+    <title>Level 1 Questions</title>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            What is the total amount of money loaned?
+          </p>
+        </li>
+        <li>
+          <p>
+            What is the average loan amount?
+          </p>
+        </li>
+        <li>
+          <p>
+            What is the largest/smallest loan?
+          </p>
+        </li>
+        <li>
+          <p>
+            What country got the largest/smallest loan?
+          </p>
+        </li>
+        <li>
+          <p>
+            What is the variance of the money loaned?
+          </p>
+        </li>
+        <li>
+          <p>
+            What is the average number of days needed to fund a loan?
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      The questions in the list above are the way you would probably think of
+      them when brainstorming or having a discussion with a colleague. Answering
+      them in code often requires more precision in the way the questions are
+      posed. We will restate these questions below and make them more precise.
+    </p>
+
+    <exercise label="act_kiva_2">
+      <statement>
+        <p>
+          Compute the total amount of money loaned and store it in the variable
+          <c>loan_total</c>
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertTrue('loan_total' in self.getEditorText(), "you need a loan_total variable")
+        self.assertEqual(loan_total, sum(loan_amount), "Use the accumulator pattern to add up all the loans")
+        self.assertFalse('sum(' in self.getEditorText(), "you may not use sum")
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <exercise label="act_kiva_3">
+      <statement>
+        <p>
+          Compute the average amount of money loaned and store it in the
+          variable <c>loan_average</c>
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertTrue('loan_average' in self.getEditorText(), "you need a loan_total variable")
+        self.assertEqual(loan_average, sum(loan_amount)/len(loan_amount), "Use the accumulator pattern to add up all the loans")
+        self.assertFalse('sum(' in self.getEditorText(), "you may not use sum")
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <exercise label="act_kiva_4">
+      <statement>
+        <p>
+          Store the amount of the minimum loan in <c>min_loan</c> and the amount
+          of the maximum loan in <c>max_loan</c> Then, store the name of the
+          country that received the largest loan in <c>max_country</c> and the
+          smallest loan in <c>min_country</c> Hint: <c>max</c> and <c>min</c>
+          are built in Python functions that you can use to find the minimum
+          value or maximum value in any sequence.
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertEqual(min_loan, min(loan_amount), "dont be afraid to use the hint")
+        self.assertEqual(max_loan, max(loan_amount), "dont be afraid to use the hint")
+        self.assertEqual(min_country, country_name[loan_amount.index(min(loan_amount))], "dont be afraid to use the hint")
+        self.assertEqual(max_country, country_name[loan_amount.index(max(loan_amount))], "dont be afraid to use the hint")
+        self.assertTrue("index" in self.getEditorText())
+        self.assertTrue("min(" in self.getEditorText(), "use the min function")
+        self.assertTrue("max(" in self.getEditorText(), "use the max function")
+
+
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <exercise label="act_kiva_5">
+      <statement>
+        <p>
+          Compute the average number of lenders per loan and store it in a
+          variable <c>average_lenders</c>
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertTrue('average_lenders' in self.getEditorText(), "you need a average_lenders variable")
+        self.assertEqual(average_lenders, sum(num_lenders_total) / len(num_lenders_total), "This is very similar to an earlier problem")
+        self.assertFalse('sum(' in self.getEditorText(), "you may not use sum")
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <exercise label="act_kiva_6">
+      <statement>
+        <p>
+          Compute the total number of loans made to the Philippines and store it
+          in a variable <c>philippines_count</c>
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertTrue('philippines_count' in self.getEditorText(), "you need a philippines_count variable")
+        self.assertEqual(philippines_count, country_name.count('Philippines'), "")
+        self.assertTrue('country_name.count' in self.getEditorText(), "you should use a list method to count")
+
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <exercise label="act_kiva_7">
+      <statement>
+        <p>
+          For each unique country name, print a line that shows the name of the
+          country and then the number of loans made in that country, like this:
+          "Guatemala 1"
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+unique_countries = ['Guatemala', 'Paraguay', 'Tajikistan', 'Kenya', 'Azerbaijan', 'El Salvador', 'Bolivia', 'Ecuador', 'Georgia', 'Philippines', 'Uganda', 'Madagascar', 'Nicaragua', 'Jordan']
+
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        res = '''Guatemala 1\nParaguay 2\nTajikistan 1\nKenya 3\nAzerbaijan 1\nEl Salvador 2\nBolivia 2\nEcuador 1\nGeorgia 1\nPhilippines 7\nUganda 1\nMadagascar 1\nNicaragua 1\nJordan 1\n'''
+        self.assertEqual(self.getOutput(), res, "Use the accumulator pattern to add up all the loans")
+
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+  </subsection>
+
+  <subsection xml:id="kiva_statistics-level-2-questions">
+    <title>Level 2 Questions</title>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            What is the average amount of loans made to people in the
+            Philippines?
+          </p>
+        </li>
+        <li>
+          <p>
+            In which country was the loan granted that took the longest to fund?
+          </p>
+        </li>
+        <li>
+          <p>
+            What is the average amount of time / dollar it takes to fund a loan?
+          </p>
+        </li>
+        <li>
+          <p>
+            What is the standard deviation of the money loaned? The Empirical
+            Rule or 68-95-99.7% Rule reminds us that 68% of the population falls
+            within 1 standard deviation. Does this hold for our data?
+          </p>
+        </li>
+        <li>
+          <p>
+            Is there a relationship between the loan amount and the number of
+            people? Or time to fund? How would we measure this? Covariance?
+            Correlation?
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <exercise label="act_kiva_8">
+      <statement>
+        <p>
+          The index positions for the Phillipines are
+          <c>[5, 6, 9, 11, 13, 14, 22]</c> Use that information to compute the
+          average loan amount for the Phillipines. Store your result in the
+          variable <c>p_average</c>
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertTrue('p_average' in self.getEditorText(), "you need a p_average variable")
+        tot = 0
+        for i in [5, 6, 9, 11, 13, 14, 22]:
+            tot += loan_amount[i]
+        res = tot / 7
+        self.assertEqual(p_average, res, "Use the accumulator pattern to add up the loans just for the Philippines")
+
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <exercise label="act_kiva_9">
+      <statement>
+        <p>
+          What is the name of the country with the loan that took the longest to
+          raise? Store your result in the variable <c>longest_to_fund</c>
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertTrue('longest_to_fund' in self.getEditorText(), "you need a loan_total variable")
+        self.assertEqual(longest_to_fund, country_name[time_to_raise.index(max(time_to_raise))], "Hint: max and index are your friends")
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <exercise label="act_kiva_10">
+      <statement>
+        <p>
+          What is the arithmetic mean of the time / dollar it takes to fund a
+          loan? The arithmetic mean is the average of the individual time/dollar
+          calculations, not the average of the sum of time divided by the sum of
+          dollar amounts. Store your result in the variable <c>a_mean</c>
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertTrue('a_mean' in self.getEditorText(), "you need a a_mean variable")
+        self.assertAlmostEqual(a_mean, 1974.424, places=3, feedback="Use the accumulator pattern to add up all the loans")
+        self.assertFalse('sum(' in self.getEditorText(), "you should not use sum")
+
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <p>
+      For our final few exercises we are interested in exploring the
+      distribution of the data as well as the relationships between two of our
+      variables. To do this we need to introduce a few more statistical concepts
+      including variance, standard deviation, covariance and correlation.
+    </p>
+
+    <p>
+      <term>Variance</term> looks at a single variable and measures how far the
+      set of numbers are spread out from their average value. However its a bit
+      hard to interpret because the units are squared so its not on the same
+      scale as our original numbers. This is why most of the time we use the
+      <term>standard devation</term>, which is just the square root of the
+      variance. A large standard deviation tells us that our data is quite
+      spread out while a small standard deviation tells us that most of our data
+      is pretty close to the mean.<md>variance = \frac{\sum{
+      (x-\bar{x})^2}}{n}</md><md>stdev = \sqrt{variance}</md>
+    </p>
+
+    <p>
+      Don't let the fancy math get you down the variance is just the sum of the
+      squared values of each value minus the average for that value divided by
+      the number of values. This is a little more complicated that what you have
+      done before but you can definitely do this.
+    </p>
+
+    <exercise label="act_kiva_11">
+      <statement>
+        <p>
+          Calculate the standard deviation of the loan_amount variable and store
+          the variance in loan_var and the standard deviation in
+          <c>loan_stdev</c>.
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+# Your code here
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class MyTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertTrue('loan_stdev' in self.getEditorText(), "you need a loan_stdev variable")
+        self.assertAlmostEqual(loan_var, 250456.0, 1, "")
+        self.assertAlmostEqual(loan_stdev, 500.456, 3,  "Hint: x ** 0.5  is the same as the square root")
+
+
+MyTests().main()
+</tests>
+      </program>
+    </exercise>
+
+    <p>
+      In data science we are often most interested in two variables that seem to
+      influence one another. That is, we can observe that as one variable grows
+      a second grows with it, or as one variable grows another variable shrinks
+      at a similar rate. We will look at two ways to explore the relationships
+      between these variables.
+    </p>
+
+    <p>
+      <term>Covariance</term> measures the larger values of one variable
+      correspond to the larger values of a second variable as well as the extent
+      to which the smaller values of one variable correspond to the smaller
+      values of a second variable. If the covariance is positive it means the
+      two variables grow together (positive correlation). If the magnitude is
+      negative it means one variable grows while the other shrinks. The
+      magnitude is hard to interpret because it depends on the values of the
+      variables. So Most often the covariance is normalized so that the values
+      are between minus 1 and positive 1, this is the <term>pearson correlation
+      coefficient</term> A -1 indicates a strong negative correlation, a value
+      of 0 indicates that the variables are not correlated at all, and a +1
+      indicates a strong positive correlation.
+    </p>
+
+    <p>
+      Historically the pearson correlation coefficient has been used in
+      recommender systems to find groups of like minded shoppers that can
+      recommend products to each other. It was the basis of Amazon.com's
+      recommender system from 1997 to 2000. I know this because I was part of
+      the team that wrote that software :-)<md>covariance = \frac{\sum{(x
+      -\bar{x}) \cdot (y-\bar{y})}}{n}</md><md>pearson =
+      \frac{covariance(x,y)}{std(x) std(y)}</md>
+    </p>
+
+    <exercise label="act_kiva_12">
+      <statement>
+        <p>
+          Calculate the pearson correlation between the loan_amount and the
+          num_lenders_total or between time_to_raise and the loan_amount or
+          between num_lenders_total and time_to_raise. If you divide up the
+          class you can compare values to see which pair has the strongest
+          correlation.
+        </p>
+      </statement>
+
+      <program interactive="activecode" language="python" include="act_kiva_1">
+        <code>
+loan_amount_num_lenders = 0
+loan_amount_ttr = 0
+num_lenders_ttr = 0
+</code>
+      </program>
+    </exercise>
+
+    <p>
+      <alert>Post Project Questions</alert>
+    </p>
+
+    <query label="LearningZone_7">
+      <statement>
+        <p>
+          During this project I was primarily in my...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Comfort Zone
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Learning Zone
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Panic Zone
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="Time_7">
+      <statement>
+        <p>
+          Completing this project took...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Very little time
+          </p>
+        </choice>
+        <choice>
+          <p>
+            A reasonable amount of time
+          </p>
+        </choice>
+        <choice>
+          <p>
+            More time than is reasonable
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="TaskValue_7">
+      <statement>
+        <p>
+          Based on my own interests and needs, the things taught in this
+          project...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Don't seem worth learning
+          </p>
+        </choice>
+        <choice>
+          <p>
+            May be worth learning
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Are definitely worth learning
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="Expectancy_7">
+      <statement>
+        <p>
+          For me to master the things taught in this project feels...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Definitely within reach
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Within reach if I try my hardest
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Out of reach no matter how hard I try
+          </p>
+        </choice>
+      </choices>
+    </query>
+  </subsection>
+</section>

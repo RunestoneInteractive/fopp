@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="TransformingSequences-Exercises" label="TransformingSequences-Exercises">
+  <title>Exercises</title>
+
+  <exercise label="ac8_11_1">
+    <statement>
+      <p>
+        For each word in the list <c>verbs</c>, add an -ing ending. Overwrite
+        the old list so that <c>verbs</c> has the same words with <c>ing</c> at
+        the end of each one.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+verbs = ["kayak", "cry", "walk", "eat", "drink", "fly"]
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+    def testSeven(self):
+        self.assertEqual(verbs, ['kayaking', 'crying', 'walking', 'eating', 'drinking', 'flying'], "Testing that verbs is assigned to correct values.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="ac8_11_2">
+    <statement>
+      <p>
+        In XYZ University, upper level math classes are numbered 300 and up.
+        Upper level English classes are numbered 200 and up. Upper level
+        Psychology classes are 400 and up. Create two lists, <c>upper</c> and
+        <c>lower</c>. Assign each course in <c>classes</c> to the correct list,
+        <c>upper</c> or <c>lower</c>. HINT: remember, you can convert some
+        strings to different types!
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+classes = ["MATH 150", "PSYCH 111", "PSYCH 313", "PSYCH 412", "MATH 300", "MATH 404", "MATH 206", "ENG 100", "ENG 103", "ENG 201", "PSYCH 508", "ENG 220", "ENG 125", "ENG 124"]
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+    def testEightA(self):
+        self.assertEqual(upper, ['PSYCH 412', 'MATH 300', 'MATH 404', 'ENG 201', 'PSYCH 508', 'ENG 220'], "Testing that the upper list exists and contains the correct elements.")
+def testEightB(self):
+        self.assertEqual(lower, ['MATH 150', 'PSYCH 111', 'PSYCH 313', 'MATH 206', 'ENG 100', 'ENG 103', 'ENG 125', 'ENG 124'], "Testing that the lower list exists and contains the correct elements.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="ac8_11_3">
+    <statement>
+      <p>
+        Starting with the list myList = [76, 92.3, 'hello', True, 4, 76], write
+        Python statements to do the following:
+      </p>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              Append "apple" and 76 to the list.
+            </p>
+          </li>
+          <li>
+            <p>
+              Insert the value "cat" at position 3.
+            </p>
+          </li>
+          <li>
+            <p>
+              Insert the value 99 at the start of the list.
+            </p>
+          </li>
+          <li>
+            <p>
+              Find the index of "hello".
+            </p>
+          </li>
+          <li>
+            <p>
+              Count the number of 76s in the list.
+            </p>
+          </li>
+          <li>
+            <p>
+              Remove the first occurrence of 76 from the list.
+            </p>
+          </li>
+          <li>
+            <p>
+              Remove True from the list using <c>pop</c> and <c>index</c>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+myList = [76, 92.3, 'hello', True, 4, 76]
+
+# Your code here
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer8_11_3">
+        <code>
+myList = [76, 92.3, 'hello', True, 4, 76]
+
+myList.append("apple")         # a
+myList.append(76)              # a
+myList.insert(3, "cat")        # b
+myList.insert(0, 99)           # c
+
+print(myList.index("hello"))   # d
+print(myList.count(76))        # e
+myList.remove(76)              # f
+myList.pop(myList.index(True)) # g
+
+print (myList)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise label="ac13_5_3">
+    <statement>
+      <p>
+        The module <c>keyword</c> determines if a string is a keyword. e.g.
+        <c>keyword.iskeyword(s)</c> where <c>s</c> is a string will return
+        either <c>True</c> or <c>False</c>, depending on whether or not the
+        string is a Python keyword. Import the <c>keyword</c> module and test to
+        see whether each of the words in list <c>test</c> are keywords. Save the
+        respective answers in a list, <c>keyword_test</c>.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+test = ["else", "integer", "except", "elif"]
+keyword_test = []
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testOneA(self):
+      self.assertEqual(keyword_test, [True, False, True, True], "Testing that keyword_test is correct and p1 assigned to correct values")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise label="ac13_5_4">
+    <statement>
+      <p>
+        The <c>string</c> module provides sequences of various types of Python
+        characters. It has an attribute called <c>digits</c> that produces the
+        string '0123456789'. Import the module and assign this string to the
+        variable <c>nums</c>. Below, we have provided a list of characters
+        called <c>chars</c>. Using <c>nums</c> and <c>chars</c>, produce a list
+        called <c>is_num</c> that consists of tuples. The first element of each
+        tuple should be the character from <c>chars</c>, and the second element
+        should be a Boolean that reflects whether or not it is a Python digit.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+chars = ['h', '1', 'C', 'i', '9', 'True', '3.1', '8', 'F', '4', 'j']
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testOneA(self):
+      self.assertEqual(is_num, [('h', False), ('1', True), ('C', False), ('i', False), ('9', True), ('True', False), ('3.1', False), ('8', True), ('F', False), ('4', True), ('j', False)], "Testing that is_num was created correctly.")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+</exercises>

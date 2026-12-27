@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="image_processing_revisited" label="image_processing_revisited">
+  <title>🤔 Image Processing Revisited</title>
+
+  <datafile label="image_processing_revisited-goldengatebridgecc-png" filename="GoldenGateBridgeCC.png">
+    <image source="static/GoldenGateBridgeCC.png" width="43%">
+      <shortdescription>The Golden Gate Bridge over the bay</shortdescription>
+    </image>
+  </datafile>
+
+  <p>
+    Image used under
+    <url href="https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg" visual="commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg">Creative
+    Commons Attribution License</url>.
+  </p>
+
+  <p>
+    Use the name "GoldenGateBridgeCC.png" to access this image.
+  </p>
+
+  <p>
+    Returning to the code that you wrote in the original image processing
+    project. convert your grayscale algorithm into a function called
+    <c>grayscale</c> that takes an image as a parameter and returns a
+    <term>new</term> image that has been converted to grayscale, leaving the old
+    image alone. Display the old image on the top of the window and the new
+    image below.
+  </p>
+
+  <program interactive="activecode" language="python" label="act_imfunc_1">
+    <code>
+</code>
+  </program>
+
+  <p>
+    Next convert your rotation and scaling algorithms into functions. Your
+    rotation function should take two parameters, an image, and the number of
+    degrees to rotate. If you only know how to rotate an image by 90, 180, or
+    270 degrees then you should check the parameters and print an error if it is
+    not one of those values. If you are ready to tackle rotating by any number
+    of degrees now would be a great time to do so. Your scaling function should
+    take an image as a parameter along with a scale factor. Both of these
+    functions should return a new image leaving the original alone.
+  </p>
+
+  <p>
+    Then use the functions together to take an image, rotate it by 90 degrees,
+    enlarge it by a factor of 2 and convert it to gray scale.
+  </p>
+
+  <program interactive="activecode" language="python" label="act_imfunc_2">
+    <code>
+</code>
+  </program>
+
+  <p>
+    Next design and write functions that will allow you to do:
+  </p>
+
+  <p>
+    <ul>
+      <li>
+        <p>
+          smoothing
+        </p>
+      </li>
+      <li>
+        <p>
+          edge detection
+        </p>
+      </li>
+    </ul>
+  </p>
+
+  <p>
+    Do the smoothing here using our old friend the noisyman.
+  </p>
+
+  <datafile label="image_processing_revisited-noisyman-png" filename="noisyman.png">
+    <image source="static/noisyman.png" width="23%">
+      <shortdescription>A black and white portrait of a smiling man with a beard, covered in white specks</shortdescription>
+    </image>
+  </datafile>
+
+  <program interactive="activecode" language="python" label="act_imfunc_3">
+    <code>
+</code>
+  </program>
+
+  <p>
+    Do the edge detection here.
+  </p>
+
+  <program interactive="activecode" language="python" label="act_imfunc_4">
+    <code>
+</code>
+  </program>
+
+  <p>
+    Write a function called <c>montage</c> that takes a background image and a
+    foreground image and a row and column. The foreground image should be a
+    green-backgrounded image so you can place it anywhere on the background
+    image. The row and column parameters tell you where to put the foreground
+    image in the background image.
+  </p>
+
+  <datafile label="image_processing_revisited-ducky-jpg" filename="ducky.jpg">
+    <image source="static/ducky.jpg" width="81%">
+      <shortdescription>A yellow rubber duck on a bright green background</shortdescription>
+    </image>
+  </datafile>
+
+  <p>
+    A fun test for this and your other functions is to write a program that
+    makes a row of small rubber ducks swimming in the bay under the golden gate
+    bridge!
+  </p>
+
+  <program interactive="activecode" language="python" label="act_imfunc_5">
+    <code>
+</code>
+  </program>
+
+  <p>
+    <alert>Post Project Questions</alert>
+  </p>
+
+  <query label="LearningZone_12c">
+    <statement>
+      <p>
+        During this project I was primarily in my...
+      </p>
+    </statement>
+
+    <choices>
+      <choice>
+        <p>
+          Comfort Zone
+        </p>
+      </choice>
+      <choice>
+        <p>
+          Learning Zone
+        </p>
+      </choice>
+      <choice>
+        <p>
+          Panic Zone
+        </p>
+      </choice>
+    </choices>
+  </query>
+
+  <query label="Time_12c">
+    <statement>
+      <p>
+        Completing this project took...
+      </p>
+    </statement>
+
+    <choices>
+      <choice>
+        <p>
+          Very little time
+        </p>
+      </choice>
+      <choice>
+        <p>
+          A reasonable amount of time
+        </p>
+      </choice>
+      <choice>
+        <p>
+          More time than is reasonable
+        </p>
+      </choice>
+    </choices>
+  </query>
+
+  <query label="TaskValue_12c">
+    <statement>
+      <p>
+        Based on my own interests and needs, the things taught in this
+        project...
+      </p>
+    </statement>
+
+    <choices>
+      <choice>
+        <p>
+          Don't seem worth learning
+        </p>
+      </choice>
+      <choice>
+        <p>
+          May be worth learning
+        </p>
+      </choice>
+      <choice>
+        <p>
+          Are definitely worth learning
+        </p>
+      </choice>
+    </choices>
+  </query>
+
+  <query label="Expectancy_12c">
+    <statement>
+      <p>
+        For me to master the things taught in this project feels...
+      </p>
+    </statement>
+
+    <choices>
+      <choice>
+        <p>
+          Definitely within reach
+        </p>
+      </choice>
+      <choice>
+        <p>
+          Within reach if I try my hardest
+        </p>
+      </choice>
+      <choice>
+        <p>
+          Out of reach no matter how hard I try
+        </p>
+      </choice>
+    </choices>
+  </query>
+</section>

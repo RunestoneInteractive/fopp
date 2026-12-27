@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="PythonTurtle-Exercises" label="PythonTurtle-Exercises">
+  <title>Exercises</title>
+
+  <exercise xml:id="turtle_ex_1" label="ac3_8_1">
+    <statement>
+      <p>
+        Write a program that prints <c>We like Python's turtles!</c> 100 times.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer3_8_1">
+        <code>
+for _ in range(100):
+    print("We like Python's turtles!")
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="turtle_ex_2" label="turtle_reflect">
+    <statement>
+      <p>
+        Turtle objects have methods and attributes. For example, a turtle has a
+        position and when you move the turtle forward, the position changes.
+        Think about the other methods shown in the Summary of Turtle Methods
+        page. Which attibutes, if any, does each method relate to? Does the
+        method change the attribute?
+      </p>
+    </statement>
+    <response />
+  </exercise>
+
+  <exercise xml:id="turtle_ex_3" label="ac3_8_3">
+    <statement>
+      <p>
+        Use <c>for</c> loops to make a turtle draw these regular polygons
+        (regular means all sides the same lengths, all angles the same):
+      </p>
+
+      <p>
+        <ul>
+          <li>
+            <p>
+              An equilateral triangle
+            </p>
+          </li>
+          <li>
+            <p>
+              A square
+            </p>
+          </li>
+          <li>
+            <p>
+              A hexagon (six sides)
+            </p>
+          </li>
+          <li>
+            <p>
+              An octagon (eight sides)
+            </p>
+          </li>
+        </ul>
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python" codelens="no">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program language="python">
+        <code>
+# draw an equilateral triangle
+import turtle
+
+wn = turtle.Screen()
+norvig = turtle.Turtle()
+
+for i in range(3):
+    norvig.forward(100)
+
+    # the angle of each vertice of a regular polygon
+    # is 360 divided by the number of sides
+    norvig.left(360/3)
+
+wn.exitonclick()
+</code>
+      </program>
+
+      <program language="python">
+        <code>
+# draw a square
+import turtle
+
+wn = turtle.Screen()
+kurzweil = turtle.Turtle()
+
+for i in range(4):
+    kurzweil.forward(100)
+    kurzweil.left(360/4)
+
+wn.exitonclick()
+</code>
+      </program>
+
+      <program language="python">
+        <code>
+# draw a hexagon
+import turtle
+
+wn = turtle.Screen()
+dijkstra = turtle.Turtle()
+
+for i in range(6):
+    dijkstra.forward(100)
+    dijkstra.left(360/6)
+
+wn.exitonclick()
+</code>
+      </program>
+
+      <program language="python">
+        <code>
+# draw an octogon
+import turtle
+
+wn = turtle.Screen()
+knuth = turtle.Turtle()
+
+for i in range(8):
+    knuth.forward(75)
+    knuth.left(360/8)
+
+wn.exitonclick()
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="turtle_ex_4" label="ac3_8_4">
+    <statement>
+      <p>
+        Write a program to draw a shape like this:
+      </p>
+
+      <image source="PythonTurtle/Figures/star.png" width="16%">
+        <shortdescription>A five-pointed star drawn with five crossing lines</shortdescription>
+      </image>
+    </statement>
+
+    <program interactive="activecode" language="python" codelens="no">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" codelens="no" label="answer3_8_4">
+        <code>
+import turtle
+
+turing = turtle.Turtle()
+
+for i in range(5):
+    turing.forward(110)
+    turing.left(216)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="turtle_ex_5" label="ac3_8_5">
+    <statement>
+      <p>
+        Write a program to draw a face of a clock that looks something like
+        this:
+      </p>
+
+      <image source="PythonTurtle/Figures/tess_clock1.png" width="34%">
+        <shortdescription>A clock face: twelve turtle shapes and tick marks in a circle around a central turtle, on light green</shortdescription>
+      </image>
+    </statement>
+
+    <program interactive="activecode" language="python" codelens="no">
+      <code>
+</code>
+    </program>
+  </exercise>
+
+  <exercise xml:id="turtle_ex_6" label="ac3_8_6">
+    <statement>
+      <p>
+        Write a program to draw some kind of picture. Be creative and experiment
+        with the turtle methods.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python" codelens="no">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" codelens="no" label="answer3_8_6">
+        <code>
+import turtle
+
+tanenbaum = turtle.Turtle()
+
+tanenbaum.hideturtle()
+tanenbaum.speed(20)
+
+for i in range(350):
+    tanenbaum.forward(i)
+    tanenbaum.right(98)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="turtle_ex_7" label="ac3_8_7">
+    <statement>
+      <p>
+        Create a turtle and assign it to a variable. When you print its type,
+        what do you get?
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python" codelens="no">
+      <code>
+</code>
+    </program>
+  </exercise>
+</exercises>

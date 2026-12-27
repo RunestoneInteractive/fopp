@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="TransformingSequences-Glossary" label="TransformingSequences-Glossary">
+  <title>Summary</title>
+
+  <p>
+    <dl>
+      <li>
+        <title>for loop traversal (<c>for</c>)</title>
+
+        <p>
+          <em>Traversing</em> a string or a list means accessing each character
+          in the string or item in the list, one at a time. For example, the
+          following for loop:
+        </p>
+
+        <program language="python">
+          <code>
+for ix in 'Example':
+    ...
+</code>
+        </program>
+
+        <p>
+          executes the body of the loop 7 times with different values of
+          <c>ix</c> each time.
+        </p>
+      </li>
+      <li>
+        <title>range</title>
+
+        <p>
+          A function that produces a list of numbers. For example,
+          <c>range(5)</c>, produces a list of five numbers, starting with 0,
+          <c>[0, 1, 2, 3, 4]</c>.
+        </p>
+      </li>
+      <li>
+        <title>pattern</title>
+
+        <p>
+          A sequence of statements, or a style of coding something that has
+          general applicability in a number of different situations. Part of
+          becoming a mature programmer is to learn and establish the patterns
+          and algorithms that form your toolkit.
+        </p>
+      </li>
+      <li>
+        <title>index</title>
+
+        <p>
+          A variable or value used to select a member of an ordered collection,
+          such as a character from a string, or an element from a list.
+        </p>
+      </li>
+      <li>
+        <title>traverse</title>
+
+        <p>
+          To iterate through the elements of a collection, performing a similar
+          operation on each.
+        </p>
+      </li>
+      <li>
+        <title>accumulator pattern</title>
+
+        <p>
+          A pattern where the program initializes an accumulator variable and
+          then changes it during each iteration, accumulating a final result.
+        </p>
+      </li>
+    </dl>
+  </p>
+</section>

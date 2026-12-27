@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="roman_numerals" label="roman_numerals">
+  <title>🤔 Converting Roman Numerals</title>
+
+  <p>
+    I took this picture on the island of
+    <url href="https://en.wikipedia.org/wiki/Cittadella_(Gozo)" visual="en.wikipedia.org/wiki/Cittadella_(Gozo)">Gozo</url>
+    at the citadel of the city of Vittorija. The island is a small island that
+    is part of the country of Malta.
+  </p>
+
+  <image source="Projects/Figures/The_Citadel.png" width="71%">
+    <shortdescription>A stone gate with the Roman numeral MDCCCCIV carved above its arch</shortdescription>
+  </image>
+
+  <p>
+    Malta has been conquered by just about everyone at one point or another in
+    their history, including the Romans, who presumably gave us roman numerals,
+    and example of which you can see above the arch in the picture. But, there
+    is a problem with this one. Do you know what it is?
+  </p>
+
+  <p>
+    As I was standing there looking at it I said to my self "What kind of Roman
+    numeral is MDCCCCIV !? You are not supposed to have four of the same letter
+    in a row. That breaks the rules. I'm pretty sure they were trying to
+    represent the number 1904, The question is how would you correctly represent
+    that if you followed the rules for roman numerals?
+  </p>
+
+  <p>
+    If you are not familiar with the rules let me tell you.
+  </p>
+
+  <p>
+    <ol>
+      <li>
+        <p>
+          Repeating a numeral up to three times represents the addition of the
+          number. For example the common III is 1+1+1 = 3
+        </p>
+      </li>
+      <li>
+        <p>
+          Only I, X, C, and M can be repeated. V, L, and D should not be as
+          there is no reason to do so. VV would simply be X and LL would be
+          written as C
+        </p>
+      </li>
+      <li>
+        <p>
+          Writing numerals that decrease in values from left to right represents
+          addition. For example MC represents 1000 + 100 = 1100 and XVI
+          represents 10 + 5 + 1 or 16.
+        </p>
+      </li>
+      <li>
+        <p>
+          To write a number that would otherwise take repeating of a numeral 4
+          or more times there is a negation rule. Writing a smaller numeral to
+          the left of a larger numeral causes the sign of then number on the
+          left to be negative. for example IV is -1 + 5 = 4. Or MCMXIV is 1000 -
+          100 + 1000 + 10 - 1 + 5 or 1914.
+        </p>
+      </li>
+    </ol>
+  </p>
+
+  <p>
+    Knowing all of that you can now re-write 1904 in a proper way.
+  </p>
+
+  <exercise label="act_rom1">
+    <statement>
+      <p>
+        The correct roman numeral for 1904 is
+        <fillin mode="string" answer="MCMIV" /> it is not MDCCCCIV.
+      </p>
+    </statement>
+
+    <evaluation>
+      <evaluate>
+        <test correct="yes">
+          <strcmp case="insensitive">^MCMIV$</strcmp>
+          <feedback>
+            <p>
+              Is the correct answer
+            </p>
+          </feedback>
+        </test>
+        <test>
+          <strcmp case="insensitive">.*</strcmp>
+          <feedback>
+            <p>
+              Make sure you review the rules I gave you.
+            </p>
+          </feedback>
+        </test>
+      </evaluate>
+    </evaluation>
+  </exercise>
+
+  <exercise label="act_rom2">
+    <statement>
+      <p>
+        Match the roman numerals to the correct arabic numbers
+      </p>
+    </statement>
+    <feedback>
+      <p>
+        Make sure you follow all the rules.
+      </p>
+    </feedback>
+
+    <cardsort>
+      <match>
+        <premise>MCD</premise>
+        <response>1400</response>
+      </match>
+      <match>
+        <premise>MCMXCVIII</premise>
+        <response>1998</response>
+      </match>
+      <match>
+        <premise>MCMXCIX</premise>
+        <response>1999</response>
+      </match>
+      <match>
+        <premise>MMDXLIX</premise>
+        <response>2549</response>
+      </match>
+      <match>
+        <premise>MMCCCXLV</premise>
+        <response>2345</response>
+      </match>
+    </cardsort>
+  </exercise>
+
+  <paragraphs xml:id="roman_numerals-converting-roman-to-arabic">
+    <title>Converting Roman to Arabic</title>
+
+    <p>
+      Now that you are an expert in converting roman numerals to numbers its
+      time to save yourself the trouble and write a program that does it for
+      you. Here's an outline of what you should do.
+    </p>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Ask the user to enter a roman numeral
+          </p>
+        </li>
+        <li>
+          <p>
+            Validate the number to make sure it follows all the rules. The
+            number in the picture should cause you to print an error message.
+          </p>
+        </li>
+        <li>
+          <p>
+            If the roman numeral is valid then you should convert it to its
+            Arabic equivalent.
+          </p>
+        </li>
+        <li>
+          <p>
+            Print out the roman numeral and its Arabic equivalent.
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      Hint: You will want to start by using a dictionary to map each single
+      character roman numeral to the correct Arabic number.
+    </p>
+
+    <program interactive="activecode" language="python" label="act_rom3">
+      <code>
+# Your code here
+</code>
+    </program>
+  </paragraphs>
+
+  <paragraphs xml:id="roman_numerals-converting-arabic-to-roman">
+    <title>Converting Arabic To Roman</title>
+
+    <p>
+      Can you write a program to go the opposite direction? Given an Arabic
+      number can you convert it to a roman numeral? This program uses a special
+      kind of dictionary that preserves the order so that if you iterate over
+      the keys you know you are going to get them in the same order you created
+      them. (This is the default behavior for dictionaries in Python 3.6 and
+      later, but not for our browser Python)
+    </p>
+
+    <program interactive="activecode" language="python" label="act_rom_c1">
+      <code>
+from collections import OrderedDict
+
+roman = OrderedDict([
+(1000, "M"),
+( 900, "CM"),
+( 500, "D"),
+( 400, "CD"),
+( 100, "C"),
+# Fill in the missing entries
+(   1, "I"),
+])
+
+# The rest of your code here
+</code>
+    </program>
+
+    <exercise label="act_rom_ref1">
+      <statement>
+        <p>
+          Can you explain why the dictionary used for this part uses the keys
+          and values it does? Why does it need to be ordered? Why does this
+          dictionary have more entries in it than the dictionary you used for
+          part 1?
+        </p>
+      </statement>
+      <response />
+    </exercise>
+
+    <p>
+      <alert>Super Challenge:</alert>
+    </p>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Write a program that converts an incorrectly repeated number like
+            CCCC into the proper form of CD
+          </p>
+        </li>
+        <li>
+          <p>
+            Write a program that converts a correctly negated roman numeral into
+            a non-negated incorrect equivalent. For example IV becomes IIII
+          </p>
+        </li>
+        <li>
+          <p>
+            If you can do the first two parts then you are ready to do addition
+            of roman numerals WITHOUT converting them to Arabic first! This one
+            might take some extra research beyond what we have covered in class
+            up to this point.
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      To add two roman numerals follow these steps:
+    </p>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Convert any negated prefixes to additive suffixes. So, for example,
+            IX would be rewritten to VIIII.
+          </p>
+        </li>
+        <li>
+          <p>
+            Concatenate the two strings you want to add.
+          </p>
+        </li>
+        <li>
+          <p>
+            Sort the letters, large to small. (research required)
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      If you've made it this far you have <em>an</em> answer but its not the
+      simplest answer. Keep going.
+    </p>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Do internal sums (e.g., replace "IIIII" with "V")
+          </p>
+        </li>
+        <li>
+          <p>
+            Convert back to subtractive prefixes. (e.g. replace "XIIII" with
+            "XIV")
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <program interactive="activecode" language="python" label="act_rom_c2">
+      <code>
+# Your code here
+</code>
+    </program>
+
+    <p>
+      <alert>Post Project Questions</alert>
+    </p>
+
+    <query label="LearningZone_11a">
+      <statement>
+        <p>
+          During this project I was primarily in my...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Comfort Zone
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Learning Zone
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Panic Zone
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="Time_11a">
+      <statement>
+        <p>
+          Completing this project took...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Very little time
+          </p>
+        </choice>
+        <choice>
+          <p>
+            A reasonable amount of time
+          </p>
+        </choice>
+        <choice>
+          <p>
+            More time than is reasonable
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="TaskValue_11a">
+      <statement>
+        <p>
+          Based on my own interests and needs, the things taught in this
+          project...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Don't seem worth learning
+          </p>
+        </choice>
+        <choice>
+          <p>
+            May be worth learning
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Are definitely worth learning
+          </p>
+        </choice>
+      </choices>
+    </query>
+
+    <query label="Expectancy_11a">
+      <statement>
+        <p>
+          For me to master the things taught in this project feels...
+        </p>
+      </statement>
+
+      <choices>
+        <choice>
+          <p>
+            Definitely within reach
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Within reach if I try my hardest
+          </p>
+        </choice>
+        <choice>
+          <p>
+            Out of reach no matter how hard I try
+          </p>
+        </choice>
+      </choices>
+    </query>
+  </paragraphs>
+</section>

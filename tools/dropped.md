@@ -2,7 +2,64 @@
 
 Written by `tools/rst2ptx.py`. Everything here is still in `_sources/`.
 
+- `AdvancedAccumulation/Exercises.rst` line 618: Contributed Exercises template
+- `AdvancedFunctions/Exercises.rst` line 94: Contributed Exercises template
+- `AdvancedFunctions/KeywordParameters.rst` line 10: `shortname` metadata: Keyword Parameters
+- `AdvancedFunctions/KeywordParameters.rst` line 11: `description` metadata: Using keyword parameters when calling a function.
+- `BuildingPrograms/Exercises.rst` line 0: the whole page, which held only contributed exercises
+- `BuildingPrograms/Exercises.rst` line 9: Contributed Exercises template
+- `Classes/Exercises.rst` line 165: Contributed Exercises template
+- `Classes/sorting_instances.rst` line 9: `shortname` metadata: Sorting Instances
+- `Classes/sorting_instances.rst` line 10: `description` metadata: Invoking sort and sorted on lists of instances.
+- `Conditionals/Exercises.rst` line 426: Disqus thread `disqus_2dfd6acf1ca849c2853dad606d1ba255`
+- `Conditionals/Exercises.rst` line 482: Contributed Exercises template
+- `Debugging/Exercises.rst` line 0: the whole page, which held only contributed exercises
+- `Debugging/Exercises.rst` line 8: Contributed Exercises template
+- `Dictionaries/AccumulatingtheBestKey.rst` line 55: `answer10_7_1`: optional flag (`:optional:`)
+- `Dictionaries/Exercises.rst` line 67: `ac10_8_2`: link to another activecode (`:tie:`)
+- `Dictionaries/Exercises.rst` line 188: `ac10_8_4`: link to another activecode (`:tie:`)
+- `Dictionaries/Exercises.rst` line 219: Disqus thread `disqus_de4f21e35d3a41a4a3ac4ac888f78d1a`
+- `Dictionaries/Exercises.rst` line 259: Contributed Exercises template
+- `Exceptions/Exercises.rst` line 86: Contributed Exercises template
+- `Files/Exercises.rst` line 194: Contributed Exercises template
+- `Functions/Exercises.rst` line 93: Disqus thread `disqus_bfd6f74a183c4682b29c72c4411200fb`
+- `Functions/Exercises.rst` line 182: Disqus thread `disqus_70b7ac515456497c952a2de5caa27ab9`
+- `Functions/Exercises.rst` line 281: Disqus thread `disqus_39ee0274e51d4c888cc20b6fefa4069c`
+- `Functions/Exercises.rst` line 381: Disqus thread `disqus_714fd5537ebf41189ce5fb6fb16d1d26`
+- `Functions/Exercises.rst` line 464: Disqus thread `disqus_fdd366b1b4c8494082a385e1e1197844`
+- `Functions/Exercises.rst` line 546: Disqus thread `disqus_bfe671ac1e0942f2be4de7179921f83f`
+- `Functions/Exercises.rst` line 676: Contributed Exercises template
 - `GeneralIntro/Exercises.rst` line 58: Contributed Exercises template
+- `Inheritance/Exercises.rst` line 223: Contributed Exercises template
+- `Iteration/Exercises.rst` line 99: Disqus thread `b271442ee0864973a023c19f27aeb401`
+- `Iteration/Exercises.rst` line 186: Disqus thread `a7e34946f59f348f2bfeb3f918eb57b7a`
+- `Iteration/Exercises.rst` line 223: Contributed Exercises template
+- `Iteration/TheforLoop.rst` line 42: `ac6_2_1`: audio tour (`:tour_1:`)
+- `MoreAboutIteration/Exercises.rst` line 46: Disqus thread `disqus_5784e08291ba43199d43fdab277849f5`
+- `MoreAboutIteration/Exercises.rst` line 185: Disqus thread `disqus_0cd01637a1814f86b11f576c37a46437`
+- `MoreAboutIteration/Exercises.rst` line 232: Contributed Exercises template
+- `NestedData/Exercises.rst` line 137: Contributed Exercises template
+- `Projects/graphing_with_altair.rst` line 285: Creative Commons badge (the license text is kept)
+- `Projects/input_compute_output.rst` line 19: Instructor-only note `act_inst_1`
+- `PythonModules/Exercises.rst` line 54: Contributed Exercises template
+- `PythonTurtle/Exercises.rst` line 42: Disqus thread `f858d02024e54ae1b6b50ed8c65a01e6`
+- `PythonTurtle/Exercises.rst` line 134: Disqus thread `f36e8bc742b89424e82f111ba2d1dd33f`
+- `PythonTurtle/Exercises.rst` line 167: Disqus thread `c611217310057488aab6a34d4b591e753`
+- `PythonTurtle/Exercises.rst` line 213: Disqus thread `e928a562a4f5c41f9892c9bfc4a1d5883`
+- `PythonTurtle/Exercises.rst` line 229: Contributed Exercises template
+- `PythonTurtle/InstancesAHerdofTurtles.rst` line 26: `ac3_3_1`: audio tour (`:tour_1:`)
+- `PythonTurtle/InstancesAHerdofTurtles.rst` line 26: `ac3_3_1`: audio tour (`:tour_2:`)
+- `PythonTurtle/OurFirstTurtleProgram.rst` line 29: `ac3_2_1`: audio tour (`:tour_1:`)
+- `PythonTurtle/OurFirstTurtleProgram.rst` line 29: `ac3_2_1`: audio tour (`:tour_2:`)
+- `PythonTurtle/OurFirstTurtleProgram.rst` line 170: `ac3_2_2`: audio tour (`:tour_1:`)
+- `PythonTurtle/OurFirstTurtleProgram.rst` line 170: `ac3_2_2`: audio tour (`:tour_2:`)
+- `Sequences/Exercises.rst` line 57: Contributed Exercises template
 - `SimplePythonData/Exercises.rst` line 62: Disqus thread `c0a62044cac248859ce3695b46697ecc`
 - `SimplePythonData/Exercises.rst` line 322: Disqus thread `c4a929d598ab4c46b484f6abbcec2655`
 - `SimplePythonData/Exercises.rst` line 393: Contributed Exercises template
+- `Sorting/Exercises.rst` line 154: Contributed Exercises template
+- `TestCases/Exercises.rst` line 0: the whole page, which held only contributed exercises
+- `TestCases/Exercises.rst` line 10: Contributed Exercises template
+- `TransformingSequences/Exercises.rst` line 110: Disqus thread `disqus_b9034b274ebe4c55a58c44315ee681a4`
+- `TransformingSequences/Exercises.rst` line 164: Contributed Exercises template
+- `Tuples/Exercises.rst` line 56: Contributed Exercises template

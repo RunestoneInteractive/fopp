@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="Sorting-Exercises" label="Sorting-Exercises">
+  <title>Exercises</title>
+
+  <exercise label="ac18_8_1">
+    <statement>
+      <p>
+        You're going to write a function that takes a string as a parameter and
+        returns a list of the five most frequent characters in the string.
+        Eventually, you will be able to do this sort of problem without a lot of
+        coaching. But we're going to step you through it as a series of
+        exercises.
+      </p>
+
+      <p>
+        First, the function will count the frequencies of all the characters, as
+        we've done before, using a dictionary and the accumulator pattern. Then,
+        it will sort the (key, value) pairs. Finally, it will take a slice of
+        the sorted list to get just the top five. That slice will be returned.
+      </p>
+
+      <p>
+        Step 1. Suppose you had this list, [8, 7, 6, 6, 4, 4, 3, 1, 0], already
+        sorted, how would you make a list of just the best 5? (Hint: take a
+        slice).
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+L = [8, 7, 6, 6, 4, 4, 3, 1, 0]
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer16_8_1">
+        <code>
+L = [8, 7, 6, 6, 4, 4, 3, 1, 0]
+L[:5]
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise label="ac18_8_2">
+    <statement>
+      <p>
+        Now suppose the list wasn't sorted yet. How would get those same five
+        elements from this list?
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+L = [0, 1, 6, 7, 3, 6, 8, 4, 4]
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer16_8_2">
+        <code>
+L = [0, 1, 6, 7, 3, 6, 8, 4, 4]
+L2 = sorted(L, reverse=True)
+L2[:5]
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise label="ac18_8_3">
+    <statement>
+      <p>
+        Now take a list L and make a dictionary of counts for how often these
+        numbers appear in the list.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+L = [0, 1, 6, 7, 3, 6, 8, 4, 4, 6, 1, 6, 6, 5, 4, 4, 3, 35, 4, 11]
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer16_8_3">
+        <code>
+L = [0, 1, 6, 7, 3, 6, 8, 4, 4, 6, 1, 6, 6, 5, 4, 4, 3, 35, 4, 11]
+d = {}
+for x in L:
+    if x in d:
+        d[x] = d[x] + 1
+    else:
+        d[x] = 1
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise label="ac18_8_4">
+    <statement>
+      <p>
+        Now sort the keys (numbers) based on their frequencies. Review
+        <em>Sorting a Dictionary</em> if you're not sure how to do this. Keep
+        just the top five keys.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+L = [0, 1, 6, 7, 3, 6, 8, 4, 4, 6, 1, 6, 6, 5, 4, 4, 3, 35, 4, 11]
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer16_8_4">
+        <code>
+L = [0, 1, 6, 7, 3, 6, 8, 4, 4, 6, 1, 6, 6, 5, 4, 4, 3, 35, 4, 11]
+
+d = {}
+for x in L:
+    if x in d:
+        d[x] = d[x] + 1
+    else:
+        d[x] = 1
+
+s = sorted(d, key=lambda x: d[x], reverse=True)
+
+print(s[:5])
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise label="ac18_8_5">
+    <statement>
+      <p>
+        Finally, generalize what you've done. Write a function that takes a
+        string instead of a list as a parameter and returns a list of the five
+        most frequent characters in the string.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="answer16_8_5">
+        <code>
+def five_most_frequent(s):
+    d = {}
+    for x in s:
+        if x in d:
+            d[x] = d[x] + 1
+        else:
+            d[x] = 1
+
+    s = sorted(d, key=lambda x: d[x], reverse=True)
+
+    return s[:5]
+</code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+   def testOne(self):
+      self.assertEqual(five_most_frequent("aaaaaabbbbbccccdefggghijkk"), ['a', 'b', 'c', 'g', 'k'], "Checking the value returned from using five_most_frequent.")
+
+myTests().main()
+</tests>
+      </program>
+    </solution>
+  </exercise>
+</exercises>
