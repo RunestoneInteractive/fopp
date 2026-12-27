@@ -225,6 +225,14 @@
     </image>
 
     <p>
+      Comic: <q>Sustainable</q> by Randall Munroe,
+      <url href="https://xkcd.com/1007/" visual="xkcd.com/1007">xkcd.com/1007</url>,
+      licensed under
+      <url href="https://creativecommons.org/licenses/by-nc/2.5/" visual="creativecommons.org/licenses/by-nc/2.5">CC
+      BY-NC 2.5</url>.
+    </p>
+
+    <p>
       Now lets explore
       <url href="https://en.wikipedia.org/wiki/Zipf%27s_law" visual="en.wikipedia.org/wiki/Zipf%27s_law">Zipf's
       Law</url>.
@@ -275,6 +283,14 @@ MyTests().main()
     <image source="Projects/Figures/xkcd_log_scale.png" width="73%">
       <shortdescription>XKCD comic: a fuel chart on folded paper, as uranium's bar is far too tall without a log scale</shortdescription>
     </image>
+
+    <p>
+      Comic: <q>Log Scale</q> by Randall Munroe,
+      <url href="https://xkcd.com/1162/" visual="xkcd.com/1162">xkcd.com/1162</url>,
+      licensed under
+      <url href="https://creativecommons.org/licenses/by-nc/2.5/" visual="creativecommons.org/licenses/by-nc/2.5">CC
+      BY-NC 2.5</url>.
+    </p>
 
     <p>
       What Physicist (and other scientists) get really excited about is when

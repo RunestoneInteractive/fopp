@@ -16,6 +16,14 @@
     </image>
 
     <p>
+      Comic: <q>Python</q> by Randall Munroe,
+      <url href="https://xkcd.com/353/" visual="xkcd.com/353">xkcd.com/353</url>,
+      licensed under
+      <url href="https://creativecommons.org/licenses/by-nc/2.5/" visual="creativecommons.org/licenses/by-nc/2.5">CC
+      BY-NC 2.5</url>.
+    </p>
+
+    <p>
       As you may have gathered, Python provides us the ability to use modules to
       do everything from sending emails to image processing to complex machine
       learning. But, even though Python gives us a tremendous amount of power

@@ -155,6 +155,14 @@ REMOTE = {
     "http://robgrondahl.com/MPG/Wiki/2DRotation.bmp": "Projects/Figures/2DRotation.png",
 }
 
+# The xkcd comics: number and title, for the credit line their license asks for
+XKCD = {
+    "python.png": (353, "Python"),
+    "sustainable.png": (1007, "Sustainable"),
+    "log_scale.png": (1162, "Log Scale"),
+    "password_strength.png": (936, "Password Strength"),
+}
+
 # Pages that only introduce the Contributed Exercises template, which is dropped
 EMPTY_PAGES = {"TestCases/Exercises.rst", "BuildingPrograms/Exercises.rst"}
 
@@ -854,7 +862,16 @@ class Page:
 
     def do_image(self, node):
         alt = " ".join(node["opts"].get("alt", "").split())
-        return [self.picture(node["arg"], alt, node["opts"].get("width", ""))]
+        picture = self.picture(node["arg"], alt, node["opts"].get("width", ""))
+        if "xkcd.com" not in node["arg"]:
+            return [picture]
+        number, title = XKCD[node["arg"].rsplit("/", 1)[1]]
+        license_url = "https://creativecommons.org/licenses/by-nc/2.5/"
+        credit = E("p", "Comic: ", E("q", title), " by Randall Munroe, ",
+                   E("url", f"xkcd.com/{number}", href=f"https://xkcd.com/{number}/", visual=f"xkcd.com/{number}"),
+                   ", licensed under ",
+                   E("url", "CC BY-NC 2.5", href=license_url, visual=license_url[8:-1]), ".")  # fmt: skip
+        return [picture, credit]
 
     def picture(self, src, alt, width):
         if src in REMOTE:
