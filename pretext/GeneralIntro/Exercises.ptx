@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="GeneralIntro-Exercises" label="GeneralIntro-Exercises">
+  <title>Chapter Assessment</title>
+
+  <p>
+    <alert>Check your understanding</alert>
+  </p>
+
+  <!-- practice: T; topics: GeneralIntro/Algorithms -->
+  <exercise label="assess_question1_1_1">
+    <statement>
+      <p>
+        Why create an algorithm?
+      </p>
+    </statement>
+
+    <choices>
+      <choice>
+        <statement>
+          <p>
+            Because computers are better at solving problems.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Computers aren't necessarily better at solving problems, though
+            often they can be quicker than humans. Additionally, algorithms can
+            be used to solve non-computer related problems.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            So that you don't have to solve the problem yourself.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            While it is beneficial to have a set of instructions that others can
+            follow, this isn't the best answer. By creating the algorithm, you
+            solve a problem for yourself and others.
+          </p>
+        </feedback>
+      </choice>
+      <choice correct="yes">
+        <statement>
+          <p>
+            So that you have a general solution to a problem.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Yes, by creating a general solution you can then express it as a
+            program if you choose, and then use a computer to automate the
+            execution.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Because you need a set of instructions to follow.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            While it is beneficial to have a set of instructions as that is what
+            an algorithm <alert>is</alert>, it is not <alert>why</alert> we
+            would want to create one.
+          </p>
+        </feedback>
+      </choice>
+    </choices>
+  </exercise>
+
+  <exercise label="assess_question1_1_2">
+    <statement>
+      <p>
+        Write code to print out the phrase "Hello World".
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+
+    def testOne(self):
+        self.assertIn("Hello World", self.getOutput(), "Your output should contain a phrase Hello World")
+
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+</section>

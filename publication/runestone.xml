@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<publication>
+  <source>
+    <directories generated="generated" />
+  </source>
+  <common>
+    <tableofcontents level="3" />
+  </common>
+  <html>
+    <baseurl href="https://runestone.academy/ns/books/published/fopp" />
+    <platform host="runestone" />
+    <!-- a program inside a knowl does not run reliably -->
+    <knowl exercise-inline="no" example="no" listing="no" />
+    <calculator activecode="python" />
+    <css theme="salem" />
+  </html>
+</publication>

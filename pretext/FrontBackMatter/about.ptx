@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<preface xml:id="about">
+  <title>About this Course</title>
+
+  <p>
+    This interactive book is a product of the
+    <url href="http://runestoneinteractive.org" visual="runestoneinteractive.org">Runestone
+    Interactive</url> Project.
+  </p>
+
+  <p>
+    <ul>
+      <li>
+        <p>
+          This book is based on the
+          <url href="http://www.openbookproject.net/thinkcs/python/english2e/" visual="openbookproject.net/thinkcs/python/english2e">Original
+          work</url> by: Jeffrey Elkner, Allen B. Downey, and Chris Meyers, the
+          Interactive edition of
+          <url href="https://runestone.academy/runestone/static/thinkcspy/index.html" visual="runestone.academy/runestone/static/thinkcspy/index.html">How
+          to Think Like a Computer Scientist</url> by Brad Miller, David Ranum
+          and many more and
+          <url href="https://runestone.academy/runestone/static/pip2/index.html" visual="runestone.academy/runestone/static/pip2/index.html">Programs
+          Information and People</url> by Paul Resnick
+        </p>
+      </li>
+      <li>
+        <p>
+          Activecode based on
+          <url href="http://skulpt.org" visual="skulpt.org">Skulpt</url>
+        </p>
+      </li>
+      <li>
+        <p>
+          Codelens based on
+          <url href="http://www.pythontutor.com" visual="pythontutor.com">Online
+          Python Tutor</url>
+        </p>
+      </li>
+      <li>
+        <p>
+          Many contributions from the
+          <url href="http://home.cc.gatech.edu/csl/CSLearning4U" visual="home.cc.gatech.edu/csl/CSLearning4U">CSLearning4U
+          research group</url> at Georgia Tech.
+        </p>
+      </li>
+      <li>
+        <p>
+          ACM-SIGCSE for the special projects grant that funded our student
+          Isaac Dontje Lindell for the summer of 2013.
+        </p>
+      </li>
+      <li>
+        <p>
+          NSF
+        </p>
+      </li>
+    </ul>
+  </p>
+
+  <p>
+    The Runestone Interactive tools are open source and we encourage you to
+    contact us, or grab a copy from
+    <url href="https://github.com/RunestoneInteractive" visual="github.com/RunestoneInteractive">GitHub</url>
+    if you would like to use them to write your own resources.
+  </p>
+
+  <p>
+    We also
+    <url href="https://runestone.academy/runestone/default/donate/10" visual="runestone.academy/runestone/default/donate/10">welcome
+    your support</url> to help keep Runestone growing.
+  </p>
+</preface>

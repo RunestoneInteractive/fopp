@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="SimplePythonData-Exercises" label="SimplePythonData-Exercises">
+  <title>Exercises</title>
+
+  <exercise xml:id="spd_ex_1" label="ch02_ex1">
+    <statement>
+      <p>
+        Evaluate the following numerical expressions in your head, then use the
+        active code window to check your results:
+      </p>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              <c>5 ** 2</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>9 * 5</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>15 / 12</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>12 / 15</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>15 // 12</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>12 // 15</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>5 % 2</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>9 % 5</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>15 % 12</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>12 % 15</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>6 % 6</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>0 % 7</c>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+print(5**2)
+</code>
+    </program>
+
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              <c>5 ** 2  = 25</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>9 * 5 = 45</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>15 / 12 = 1.25</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>12 / 15 = 0.8</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>15 // 12 = 1</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>12 // 15 = 0</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>5 % 2 = 1</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>9 % 5 = 4</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>15 % 12 = 3</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>12 % 15 = 12</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>6 % 6 = 0</c>
+            </p>
+          </li>
+          <li>
+            <p>
+              <c>0 % 7 = 0</c>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="spd_ex_2" label="ex_2_2">
+    <statement>
+      <p>
+        What is the order of the arithmetic operations in the following
+        expression. Evaluate the expression by hand and then check your work.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+2 + (3 - 1) * 10 / 5 * (2 + 3)
+</code>
+    </program>
+  </exercise>
+
+  <exercise xml:id="spd_ex_5" label="ex_2_5">
+    <statement>
+      <p>
+        Challenge: Many people keep time using a 24 hour clock (11 is 11am and
+        23 is 11pm, 0 is midnight). If it is currently 13 and you set your alarm
+        to go off in 50 hours, it will be 15 (3pm). Write a Python program to
+        solve the general version of the above problem. Ask the user for the
+        time now (in hours), and then ask for the number of hours to wait for
+        the alarm. Your program should output what the time will be on the clock
+        when the alarm goes off.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="spd_q5_answer">
+        <code>
+## question 5 solution ##
+
+current_time_string = input("What is the current time (in hours)? ")
+waiting_time_string = input("How many hours do you have to wait? ")
+
+current_time_int = int(current_time_string)
+waiting_time_int = int(waiting_time_string)
+
+hours = current_time_int + waiting_time_int
+
+timeofday = hours % 24
+
+print(timeofday)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="spd_ex_6" label="ex_2_6">
+    <statement>
+      <p>
+        It is possible to name the days 0 thru 6 where day 0 is Sunday and day 6
+        is Saturday. If you go on a wonderful holiday leaving on day number 3 (a
+        Wednesday) and you return home after 10 nights you would return home on
+        a Saturday (day 6). Write a general version of the program which asks
+        for the starting day number, and the length of your stay, and it will
+        tell you the number of day of the week you will return on.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+  </exercise>
+
+  <exercise xml:id="spd_ex_7" label="ex_2_7">
+    <statement>
+      <p>
+        Challenge: Take the sentence: <em>All work and no play makes Jack a dull
+        boy.</em> Store each word in a separate variable, then print out the
+        sentence on one line using <c>print</c>.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="spd_q7_answer">
+        <code>
+## question 7 solution ##
+
+word1 = "All"
+word2 = "work"
+word3 = "and"
+word4 = "no"
+word5 = "play"
+word6 = "makes"
+word7 = "Jack"
+word8 = "a"
+word9 = "dull"
+word10 = "boy."
+
+print(word1 + ' ' +  word2 + ' ' + word3 + ' ' +  word4 + ' ' +  word5 + ' ' +  word6 + ' ' +  word7 + ' ' +  word8 + ' ' +  word9 + ' ' +  word10)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="spd_ex_8" label="ex_2_8">
+    <statement>
+      <p>
+        Add parentheses to the expression <c>6 * 1 - 2</c> to change its value
+        from 4 to -6.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+print(6 * 1 -2)
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+class myTests(TestCaseGui):
+    def testOne(self):
+        self.assertEqual('-6\n', self.getOutput(), 'Checking output.')
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise xml:id="spd_ex_9" label="ex_2_9">
+    <statement>
+      <p>
+        Challenge: The formula for computing the final amount if one is earning
+        compound interest is given on Wikipedia as
+      </p>
+
+      <image source="SimplePythonData/Figures/compoundInterest.png" width="57%">
+        <shortdescription>formula for compound interest</shortdescription>
+      </image>
+
+      <p>
+        Write a Python program that assigns the principal amount of 10000 to
+        variable <c>P</c>, assign to <c>n</c> the value 12, and assign to
+        <c>r</c> the interest rate of 8% (0.08). Then have the program prompt
+        the user for the number of years, <c>t</c>, that the money will be
+        compounded for. Calculate and print the final amount after <c>t</c>
+        years.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+P = 10000
+n = 12
+r = 0.08
+
+t = ??
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+import re
+class myTests(TestCaseGui):
+    def testOne(self):
+        self.assertTrue(re.search(str(P * (1 + (r/n))**(n*t))[:5],
+            self.getOutput()),
+            'Checking Answer.')
+
+myTests().main()
+</tests>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="spd_q9_answer">
+        <code>
+## question 9 solution ##
+
+P = 10000
+n = 12
+r = 0.08
+
+t = int(input("Compound for how many years? "))
+
+final = P * ( ((1 + (r/n)) ** (n * t)) )
+
+print("The final amount after", t, "years is", final)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="spd_ex_10" label="ex_2_10">
+    <statement>
+      <p>
+        Write a program that will compute the area of a circle. Prompt the user
+        to enter the radius and save it to avariable called <c>radius</c>. Print
+        a nice message back to the user with the answer.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+pi = 3.14
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+class myTests(TestCaseGui):
+    def test_radius(self):
+        self.assertIn("radius", self.getEditorText(), 'radius variable')
+        self.assertIn(str(3.14*radius**2)[:4], self.getOutput(), 'Checking answer.')
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise xml:id="spd_ex_11" label="ex_2_11">
+    <statement>
+      <p>
+        Challenge: Write a program that will compute the area of a rectangle.
+        Prompt the user to enter the width and height of the rectangle and store
+        the values in variables called <c>width</c> and <c>height</c>. Print a
+        nice message with the answer..
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+class myTests(TestCaseGui):
+    def testOne(self):
+        self.assertIn('width', self.getEditorText())
+        self.assertIn('height', self.getEditorText())
+        self.assertIn(str(width*height), self.getOutput(), 'Checking answer.')
+myTests().main()
+</tests>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="spd_q11_answer">
+        <code>
+## question 11 solution
+
+width = int(input("Width? "))
+height = int(input("Height? "))
+
+area = width * height
+
+print("The area of the rectangle is", area)
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="spd_ex_12" label="ex_2_12">
+    <statement>
+      <p>
+        Write a program that will compute MPG for a car. Prompt the user to
+        enter the number of miles driven and store it in a variable called
+        <c>miles</c> and the number of gallons used stored in a variable
+        <c>gallons</c>. Print a nice message with the answer.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+import re
+class myTests(TestCaseGui):
+    def testOne(self):
+       self.assertTrue(re.search(str(miles/gallons)[:5], self.getOutput()), 'Checking answer.')
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise xml:id="spd_ex_13" label="ex_2_13">
+    <statement>
+      <p>
+        Challenge: Write a program that will convert degrees celsius to degrees
+        fahrenheit.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+    </program>
+
+    <solution>
+      <program interactive="activecode" language="python" label="spd_q13_answer">
+        <code>
+## question 13 solution ##
+
+deg_c = int(input("What is the temperature in Celsius? "))
+
+# formula to convert C to F is: (degrees Celcius) times (9/5) plus (32)
+deg_f = deg_c * (9 / 5) + 32
+
+print(deg_c, " degrees Celsius is", deg_f, " degrees Farenheit.")
+</code>
+      </program>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="spd_ex_14" label="ex_2_14">
+    <statement>
+      <p>
+        Ask the user for the temperature in Fahrenheit and store it in a
+        variable call <c>deg_f</c>. Calculate the equivalent temperature in
+        degrees Celsius and store it in <c>deg_c</c>. Output a message to the
+        user giving the temperature in Celsius.
+      </p>
+    </statement>
+
+    <program interactive="activecode" language="python">
+      <code>
+</code>
+      <tests>
+from unittest.gui import TestCaseGui
+class myTests(TestCaseGui):
+    def testOne(self):
+        self.assertIn('deg_f', self.getEditorText())
+        self.assertIn('deg_c', self.getEditorText())
+        ans = (deg_f - 32)*5/9
+        self.assertAlmostEqual(ans, deg_c)
+        self.assertIn(str(ans)[:min(len(str(ans)), 5)],    self.getOutput(), 'Checking answer.')
+myTests().main()
+</tests>
+    </program>
+  </exercise>
+
+  <exercise xml:id="spd_ex_15" label="pp_2_15" language="python">
+    <statement>
+      <p>
+        Piece together the code so that a user is asked for two numbers, and
+        then the sum of those two numbers is printed out.
+      </p>
+    </statement>
+
+    <blocks>
+      <block>
+        <cline>num_one = input("Please enter your first number: ")</cline>
+      </block>
+      <block>
+        <cline>num_two = input("Please enter your second number: ")</cline>
+      </block>
+      <block>
+        <cline>sum_of_input = int(num_one) + int(num_two)</cline>
+      </block>
+      <block>
+        <cline>print(sum_of_input)</cline>
+      </block>
+    </blocks>
+  </exercise>
+
+  <exercise xml:id="spd_ex_16" label="pp_2_16" language="python">
+    <statement>
+      <p>
+        Write a program that will convert gallons to liters. This program will
+        also need to get input from a user to see how many gallons should be
+        converted and the result should be printed to the user.
+      </p>
+    </statement>
+
+    <blocks>
+      <block>
+        <cline>user_gallons = input("How many gallons should be converted?: ")</cline>
+      </block>
+      <block>
+        <cline>num_gallons = int(user_gallons)</cline>
+      </block>
+      <block>
+        <cline>liters = num_gallons * 3.785</cline>
+      </block>
+      <block>
+        <cline>print("Number of liters: " + str(liters))</cline>
+      </block>
+    </blocks>
+  </exercise>
+
+  <exercise xml:id="spd_ex_17" label="pp_2_17" language="python">
+    <statement>
+      <p>
+        Write a program that will convert tablespoons to teaspoons. This program
+        will also need to get input from a user to see how many tablespoons
+        should be converted and the result should be printed to the user.
+      </p>
+    </statement>
+
+    <blocks>
+      <block>
+        <cline>user_tablespoons = float(input("How many tablespoons should be converted?: "))</cline>
+      </block>
+      <block>
+        <cline>teaspoons = user_tablespoons * 3</cline>
+      </block>
+      <block>
+        <cline>print("Number of teaspoons: " + str(teaspoons))</cline>
+      </block>
+    </blocks>
+  </exercise>
+</exercises>

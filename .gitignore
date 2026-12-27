@@ -18,3 +18,9 @@ sphinx_settings.json
 .nova
 cli.log
 _sources/.jupyterlite.doit.db
+# PreTeXt
+pretext/generated
+output
+logs
+.cache
+.error_schema.log

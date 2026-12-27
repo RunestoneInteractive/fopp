@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The PreTeXt version of the book: source in pretext/, settings in publication/ -->
+<project ptx-version="2" source="pretext" publication="publication">
+  <targets>
+    <target
+      name="web"
+      format="html"
+      source="main.ptx"
+      publication="html.xml" />
+    <target
+      name="runestone"
+      format="html"
+      platform="runestone"
+      source="main.ptx"
+      publication="runestone.xml" />
+    <target
+      name="print"
+      format="pdf"
+      source="main.ptx"
+      publication="print.xml"
+      output-filename="fopp.pdf" />
+  </targets>
+</project>

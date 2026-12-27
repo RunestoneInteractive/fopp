@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<publication>
+  <source>
+    <directories generated="generated" />
+  </source>
+  <common>
+    <tableofcontents level="2" />
+  </common>
+</publication>

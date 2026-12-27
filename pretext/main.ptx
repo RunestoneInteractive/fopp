@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<pretext xml:lang="en-US" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <xi:include href="./bookinfo.ptx" />
+  <book xml:id="fopp">
+    <title>Foundations of Python Programming</title>
+
+    <xi:include href="./FrontBackMatter/frontmatter.ptx" />
+
+    <!-- The remaining chapters are added here as they are converted -->
+    <xi:include href="./GeneralIntro/toctree.ptx" />
+    <xi:include href="./SimplePythonData/toctree.ptx" />
+
+    <backmatter>
+      <index>
+        <title>Index</title>
+        <index-list />
+      </index>
+    </backmatter>
+  </book>
+</pretext>
