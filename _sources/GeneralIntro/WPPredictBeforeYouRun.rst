@@ -23,6 +23,6 @@ will either be about what gets printed out, or about the value of a variable, or
 A prediction is not a random guess. It is based on some explanation you have about what the current state of 
 variables is and about what you think certain commands in python do.
 
-While you read the textbook you'll see chapters, pages, or snippets of text that begin with "WP:". This denotes sections 
-that talk about the Way of the Programmer: advice or information that will help you to be a better programmer and make 
-better programs. Be on the lookout for other WP pages!
+Look for the 👩‍💻 icon at the start of section titles, like the one on this page. It marks a
+Way of the Programmer section, where you'll find advice on how to approach programming.
+Some notes use the label "WP:" for the same kind of advice.
